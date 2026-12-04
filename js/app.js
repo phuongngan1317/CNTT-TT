@@ -104,9 +104,12 @@
   }
 
   function renderMenu() {
-    const list = filteredMenu();
+    const comboOnly = filter.meal === "combo";
+    $("#thuc-don").classList.toggle("combo-mode", comboOnly);
+    $("#comboBlock").hidden = !(comboOnly || filter.meal === "all");
+    const list = comboOnly ? [] : filteredMenu();
     $("#resultCount").textContent = `Tìm thấy ${list.length} món`;
-    $("#menuEmpty").hidden = list.length > 0;
+    $("#menuEmpty").hidden = comboOnly || list.length > 0;
     $("#menuGrid").innerHTML = list.map((d, i) => {
       const tier = tierOf(d);
       const partner = partnerById(d.partner);
@@ -121,7 +124,6 @@
         <div class="dish-info">
           <div class="dish-meta"><span class="tier ${tier.cls}">${tier.name}</span><span>${partner ? esc(partner.short) : ""}</span></div>
           <h3 data-detail="${d.id}"><span class="no">${String(d.no).padStart(2, "0")}.</span> ${esc(d.name)}</h3>
-          <p><b>Thành phần:</b> ${esc(descOf(d))}</p>
           <div class="macros">
             <span><b>${num(d.protein)}g</b>Đạm</span><span><b>${num(d.carb)}g</b>Tinh bột</span><span><b>${num(d.fat)}g</b>Béo</span><span><b>${num(d.fiber)}g</b>Xơ</span>
           </div>
@@ -400,13 +402,8 @@
     }
     const short = MIN_ORDER - t.sub;
     $("#minMsg").textContent = cart.length && short > 0 ? `Đơn tối thiểu ${money(MIN_ORDER)} – thêm ${money(short)} nữa để đặt được nhé.` : "";
-    const cod = $('#payList input[value="Tiền mặt"]');
-    if (cod) {
-      const blocked = t.grand >= COD_LIMIT;
-      cod.disabled = blocked;
-      if (blocked && cod.checked) $('#payList input[value="VietQR"]').checked = true;
-      $("#codMsg").textContent = blocked ? `Tiền mặt (COD) chỉ áp dụng cho đơn dưới ${money(COD_LIMIT)}.` : "";
-    }
+    $("#barTotal").textContent = money(t.grand);
+    $("#orderBar").classList.toggle("has-items", t.count > 0);
   }
 
   function openCart() { $("#cart").classList.add("open"); $("#cartBackdrop").classList.add("open"); $("#cart").setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
@@ -444,7 +441,8 @@
       $("#slotList").classList.remove("invalid");
     });
     $("#orderTaste").innerHTML = TASTE_OPTIONS.map((t) => `<label><input type="checkbox" name="taste" value="${esc(t)}" /><span>${esc(t)}</span></label>`).join("");
-    $("#payList").innerHTML = PAYMENTS.map((p, i) => `<label><input type="radio" name="pay" value="${esc(p.value)}" ${i === 0 ? "checked" : ""} /><span><i class="fa-solid ${p.icon}"></i> ${esc(p.value === "Tiền mặt" ? "Tiền mặt (COD)" : p.value)}</span></label>`).join("");
+    $("#cutleryList").innerHTML = CUTLERY_OPTIONS.map((c, i) => `<label><input type="radio" name="cutlery" value="${esc(c)}" ${i === 0 ? "checked" : ""} /><span>${i === 0 ? '<i class="fa-solid fa-utensils"></i>' : '<i class="fa-solid fa-leaf"></i>'} ${esc(c)}</span></label>`).join("");
+    $("#payList").innerHTML = PAYMENTS.map((p, i) => `<label><input type="radio" name="pay" value="${esc(p.value)}" ${i === 0 ? "checked" : ""} /><span><i class="fa-solid ${p.icon}"></i> ${esc(p.title)}</span></label>`).join("");
 
     // Mã giảm giá
     $("#applyCoupon").addEventListener("click", () => {
@@ -458,19 +456,12 @@
     $("#checkoutForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const f = e.target;
-      let ok = true;
-      const name = f.name.value.trim(), phone = f.phone.value.replace(/[\s.]/g, "");
-      f.name.classList.toggle("invalid", !name); if (!name) ok = false;
-      const phoneOk = /^0\d{9}$/.test(phone);
-      f.phone.classList.toggle("invalid", !phoneOk); if (!phoneOk) ok = false;
-      const slot = $("#slotList button.on");
-      $("#slotList").classList.toggle("invalid", !slot); if (!slot) ok = false;
-      if (!ok) return toast(`<i class="fa-solid fa-triangle-exclamation"></i> Vui lòng điền họ tên, số điện thoại (10 số) và chọn khung giờ nhận`);
       const t = totals();
-      if (t.sub < MIN_ORDER) return toast(`<i class="fa-solid fa-triangle-exclamation"></i> Đơn tối thiểu ${money(MIN_ORDER)} nhé!`);
+      if (t.sub < MIN_ORDER) return toast(`<i class="fa-solid fa-circle-info"></i> Đơn tối thiểu ${money(MIN_ORDER)} – bạn thêm một món nữa nhé!`);
+      const slot = $("#slotList button.on") || $("#slotList button");
       const taste = $$('#orderTaste input:checked').map((x) => x.value).join(", ");
-      placeOrder({ name, phone, day: f.day.value, point: f.point.value, room: f.room.value.trim(), slot: slot.dataset.slot,
-        taste, pay: f.pay.value, note: f.note.value.trim() });
+      placeOrder({ name: f.name.value.trim() || "Khách ULIS", phone: f.phone.value.trim() || "—", day: f.day.value, point: f.point.value,
+        room: f.room.value.trim(), slot: slot.dataset.slot, taste, cutlery: f.cutlery.value, pay: f.pay.value, note: f.note.value.trim() });
       f.reset(); $$("#slotList button").forEach((x) => x.classList.remove("on"));
     });
   }
@@ -481,7 +472,6 @@
     $("#orderCode").textContent = code;
     $("#orderSummary").innerHTML = `
       ${cart.map((l) => { const i = lineInfo(l); return `<div><span>${l.qty} × ${esc(i.name)}</span><b>${money(i.price * l.qty)}</b></div>`; }).join("")}
-      <hr />
       ${t.gift ? `<div><span>1 × ${esc(t.gift.name)} (quà tặng)</span><b>0đ</b></div>` : ""}
       <hr />
       <div><span>Người nhận</span><b>${esc(info.name)} · ${esc(info.phone)}</b></div>
@@ -489,6 +479,7 @@
       <div><span>Ngày</span><b>${esc(info.day)}</b></div>
       <div><span>Tại</span><b>${esc(info.point)}${info.room ? " – " + esc(info.room) : ""}</b></div>
       ${info.taste ? `<div><span>Khẩu vị</span><b>${esc(info.taste)}</b></div>` : ""}
+      <div><span>Dụng cụ ăn</span><b>${esc(info.cutlery)}</b></div>
       ${info.note ? `<div><span>Ghi chú</span><b>${esc(info.note)}</b></div>` : ""}
       <div><span>Thanh toán</span><b>${esc(info.pay)}</b></div>
       <div><span>Năng lượng</span><b>${t.kcal} kcal</b></div>
@@ -579,7 +570,7 @@
       resetFilters();
       filter.partner = b.dataset.partner; $("#partnerFilter").value = filter.partner;
       renderMenu();
-      $("#thuc-don").scrollIntoView({ behavior: "smooth" });
+      goTo("#thuc-don");
     });
   }
 
@@ -628,7 +619,7 @@
       closeModal($("#reviewModal"));
       renderReviews();
       toast(`<i class="fa-solid fa-heart"></i> Cảm ơn bạn đã đánh giá!`);
-      $("#danh-gia").scrollIntoView({ behavior: "smooth" });
+      $("#danh-gia").scrollIntoView({ behavior: "auto" });
     });
   }
 
@@ -636,26 +627,41 @@
      7. MENU, CUỘN TRANG, HIỆU ỨNG
      ========================================================= */
   function closeNav() { $("#sidebar").classList.remove("open"); $("#navBackdrop").classList.remove("open"); }
+  /* Trang chủ + Câu chuyện cuộn liền nhau; các mục khác là "trang" riêng, bấm là hiện ngay */
+  const PAGE_IDS = [...new Set($$("[data-page]").map((el) => el.dataset.page))];
+  function showPage(page) {
+    $$("[data-page]").forEach((el) => (el.hidden = el.dataset.page !== page));
+    $$("#nav a").forEach((a) => {
+      const id = a.getAttribute("href").slice(1);
+      a.classList.toggle("active", page === "home" ? id === "home" : id === page);
+    });
+  }
+  function goTo(hash, push = true) {
+    const id = (hash || "#home").slice(1) || "home";
+    if (id === "lien-he") { $("#lien-he").scrollIntoView({ behavior: "auto" }); return; }
+    const el = document.getElementById(id);
+    const page = el && el.dataset.page ? el.dataset.page : PAGE_IDS.includes(id) ? id : "home";
+    showPage(page);
+    if (id === "cau-chuyen") {
+      $("#cau-chuyen").scrollIntoView({ behavior: "auto" });
+      $$("#nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#cau-chuyen"));
+    } else window.scrollTo(0, 0);
+    if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+  }
+
   function bindNav() {
     $("#menuToggle").addEventListener("click", () => { $("#sidebar").classList.add("open"); $("#navBackdrop").classList.add("open"); });
     $("#navBackdrop").addEventListener("click", closeNav);
-    $$("#nav a").forEach((a) => a.addEventListener("click", closeNav));
-
-    // Tô sáng mục menu theo phần đang xem
-    const links = $$("#nav a");
-    const sections = links.map((a) => $(a.getAttribute("href"))).filter(Boolean);
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach((s) => spy.observe(s));
-
-    // Hiện nút giỏ hàng nổi sau khi cuộn qua hero
-    const fab = $(".fab-cart");
-    const onScroll = () => fab.classList.toggle("visible", window.scrollY > window.innerHeight * 0.6 && window.innerWidth > 900);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute("href") === "#" || a.hasAttribute("data-open-policy")) return;
+      e.preventDefault(); closeNav();
+      if (a.hasAttribute("data-close-cart")) closeCart();
+      goTo(a.getAttribute("href"));
+    });
+    window.addEventListener("popstate", () => goTo(location.hash, false));
+    $("#toTop").addEventListener("click", () => window.scrollTo(0, 0));
+    goTo(location.hash, false);
   }
 
   function bindReveal() {
@@ -696,7 +702,6 @@
         <i class="fa-solid ${s.icon}"></i>
         <h4>${esc(s.meal)}</h4>
         <b>${esc(s.time)}</b>
-        <p><span>Hạn chốt đơn:</span> ${esc(s.deadline)}</p>
         <small>${esc(s.note)}</small>
       </article>`).join("");
     $("#payGrid").innerHTML = PAYMENTS.map((p) => `

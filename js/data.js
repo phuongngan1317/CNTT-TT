@@ -186,7 +186,7 @@ const MENU = [
    unit: đơn vị hiển thị sau giá  •  labels: các nhãn                 */
 const COMBOS = [
   {
-    id: "c1", name: "Combo Tiết kiệm 1 ngày", sub: "Healthy Student Combo", emoji: "💚",
+    id: "c1", name: "Combo Tiết kiệm 1 ngày", sub: "Combo sinh viên", emoji: "💚",
     price: 89000, unit: "/ngày",
     labels: ["Bán chạy", "Tiết kiệm", "Phù hợp sinh viên"],
     desc: "Combo cung cấp đầy đủ năng lượng cho một ngày học tập với mức giá hợp lý, bao gồm bữa sáng nhanh gọn, bữa trưa no lâu và bữa phụ lành mạnh.",
@@ -197,9 +197,9 @@ const COMBOS = [
     ],
   },
   {
-    id: "c2", name: "Combo Giàu đạm", sub: "High Protein Power Combo", emoji: "💪",
+    id: "c2", name: "Combo Giàu đạm", sub: "Combo năng lượng", emoji: "💪",
     price: 119000, unit: "/ngày",
-    labels: ["Giàu protein", "Healthy Choice", "Được yêu thích"],
+    labels: ["Giàu protein", "Lựa chọn lành mạnh", "Được yêu thích"],
     desc: "Dành cho sinh viên có lịch học bận rộn, người tập luyện hoặc muốn duy trì chế độ ăn giàu đạm, cân bằng.",
     items: [
       { role: "Bữa sáng", id: "m2" },
@@ -208,7 +208,7 @@ const COMBOS = [
     ],
   },
   {
-    id: "c3", name: "Combo Tuần 5 bữa trưa", sub: "Weekly Healthy Lunch Box", emoji: "📅",
+    id: "c3", name: "Combo Tuần 5 bữa trưa", sub: "Cơm trưa cả tuần", emoji: "📅",
     price: 225000, unit: "/5 hộp", note: "~45.000đ/hộp",
     labels: ["Đặt trước", "Tiết kiệm", "Khách hàng yêu thích"],
     desc: "Combo giúp sinh viên tiết kiệm thời gian chuẩn bị bữa trưa trong tuần, mỗi ngày một món khác nhau để đảm bảo sự đa dạng dinh dưỡng.",
@@ -279,47 +279,32 @@ const PICKUP_POINTS = [
 
 /* Khung giờ giao (bám sát lịch ca học tại ULIS) */
 const TIME_SLOTS = [
-  { meal: "Bữa sáng", short: "Sáng", time: "06h45 – 07h30", deadline: "Trước 21h00 tối hôm trước (hoặc trước 06h15 cùng ngày)", note: "Kịp giờ vào Ca 1 (07h00)", icon: "fa-mug-hot" },
-  { meal: "Bữa trưa", short: "Trưa", time: "11h00 – 12h30", deadline: "Trước 10h00 cùng ngày", note: "Khung giờ cao điểm sau Ca 2 / học thông ca", icon: "fa-sun" },
-  { meal: "Bữa phụ / Ăn vặt", short: "Chiều", time: "15h00 – 17h00", deadline: "Trước 14h00 cùng ngày", note: "Giờ nghỉ giữa Ca 3 và Ca 4", icon: "fa-apple-whole" },
-  { meal: "Bữa tối", short: "Tối", time: "17h30 – 19h00", deadline: "Trước 16h30 cùng ngày", note: "Ưu tiên giao KTX và khu trọ gần trường", icon: "fa-moon" },
+  { meal: "Bữa sáng", short: "Sáng", time: "06h45 – 07h30", note: "Kịp giờ vào Ca 1 (07h00)", icon: "fa-mug-hot" },
+  { meal: "Bữa trưa", short: "Trưa", time: "11h00 – 12h30", note: "Sau Ca 2 / học thông ca", icon: "fa-sun" },
+  { meal: "Bữa phụ / Ăn vặt", short: "Chiều", time: "15h00 – 17h00", note: "Giờ nghỉ giữa Ca 3 và Ca 4", icon: "fa-apple-whole" },
+  { meal: "Bữa tối", short: "Tối", time: "17h30 – 19h00", note: "Ưu tiên giao KTX và khu trọ gần trường", icon: "fa-moon" },
 ];
 
 /* Tùy chỉnh khẩu vị (ô tích chọn) */
 const TASTE_OPTIONS = ["Ít gia vị", "Không cay", "Không hành/rau mùi", "Để sốt riêng"];
 
 /* ---------- THANH TOÁN ---------- */
-const COD_LIMIT = 150000; // tiền mặt chỉ áp dụng cho đơn dưới mức này
 const PAYMENTS = [
-  { value: "VietQR", icon: "fa-qrcode", title: "Chuyển khoản qua VietQR", tag: "Khuyên dùng",
-    text: "Hệ thống hiển thị mã QR kèm nội dung tự động (Mã đơn + SĐT) ngay sau khi đặt. Xác nhận tức thì, sinh viên nhận cơm nóng nhanh chóng không cần chờ tiền thừa." },
-  { value: "MoMo", icon: "fa-wallet", title: "Ví điện tử MoMo", tag: "",
-    text: "Quét mã thanh toán nhanh, không mất phí giao dịch." },
-  { value: "Tiền mặt", icon: "fa-money-bill-wave", title: "Tiền mặt khi nhận hàng (COD)", tag: "",
-    text: "Áp dụng cho đơn lẻ dưới 150.000 VNĐ." },
+  { value: "VietQR", icon: "fa-qrcode", title: "Chuyển khoản VietQR", tag: "Khuyên dùng",
+    text: "Quét mã QR hiện ngay sau khi đặt, xác nhận tức thì." },
+  { value: "Tiền mặt", icon: "fa-money-bill-wave", title: "Tiền mặt khi nhận hàng", tag: "",
+    text: "Trả trực tiếp cho shipper khi nhận món." },
 ];
 
+/* Dụng cụ ăn (chọn trong giỏ hàng) */
+const CUTLERY_OPTIONS = ["Có, lấy đũa/thìa", "Không cần (bảo vệ môi trường)"];
+
 /* ---------- MÃ GIẢM GIÁ & ƯU ĐÃI ----------
-   type: "percent" (giảm %) | "freeship" | "perbox" (giảm mỗi hộp + freeship) | "gift" (tặng món) */
+   type: "percent" (giảm %) | "freeship" | "perbox" (giảm mỗi hộp + freeship) | "gift" (tặng món) – muốn thêm mã thì copy khối dưới */
 const COUPONS = {
   ULISNEW20: {
     type: "percent", value: 20, cap: 15000, minOrder: 35000,
     who: "Sinh viên đặt đơn đầu tiên", perk: "Giảm 20% (tối đa 15.000đ)",
     cond: "Áp dụng cho đơn từ 35.000đ; xác thực bằng email @vnu.edu.vn hoặc thẻ sinh viên",
-  },
-  FREESHIPULIS: {
-    type: "freeship", minOrder: 60000, zones: ["noikhu", "ktx"],
-    who: "Mọi sinh viên ULIS", perk: "Miễn phí giao hàng (0đ)",
-    cond: "Áp dụng cho đơn từ 60.000đ giao tới sảnh tòa học hoặc KTX",
-  },
-  ANCHUNG3: {
-    type: "perbox", value: 5000, minBoxes: 3,
-    who: "Nhóm bạn đặt chung ca học", perk: "Giảm 5.000đ/hộp + Freeship",
-    cond: "Áp dụng cho đơn từ 3 hộp trở lên, giao cùng 1 điểm và 1 khung giờ",
-  },
-  COMBOWEEK: {
-    type: "gift", combo: "c3", gift: "m14",
-    who: "Khách đặt Combo Tuần 5 bữa trưa (225.000đ)", perk: "Tặng 01 Nước ép cam cà rốt nguyên chất (25.000đ)",
-    cond: "Đặt trước từ Chủ nhật cho lịch ăn từ Thứ 2 đến Thứ 6",
   },
 };

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="images/trang-chu/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -24,7 +24,6 @@
     <a href="#home" class="active"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
     <a href="#cau-chuyen"><i class="fa-solid fa-seedling"></i><span>Câu chuyện</span></a>
     <a href="#thuc-don"><i class="fa-solid fa-bowl-food"></i><span>Thực đơn</span></a>
-    <a href="#combo"><i class="fa-solid fa-box-open"></i><span>Combo</span></a>
     <a href="#doi-tac"><i class="fa-solid fa-handshake"></i><span>Đối tác bếp</span></a>
     <a href="#danh-gia"><i class="fa-solid fa-star"></i><span>Đánh giá</span></a>
     <a href="#giao-hang"><i class="fa-solid fa-truck-fast"></i><span>Giao hàng</span></a>
@@ -50,7 +49,7 @@
 <main class="main">
 
   <!-- ================= HERO ================= -->
-  <section class="home" id="home">
+  <section class="home" id="home" data-page="home">
     <div class="hero-banner reveal">
       <img src="images/trang-chu/banner.jpg" alt="ULIS Healthy Bites – Eat well, Study better, Live healthier" />
     </div>
@@ -58,7 +57,7 @@
       <div class="hero-text reveal">
         <span class="pill"><i class="fa-solid fa-leaf"></i> Dành riêng cho sinh viên ULIS</span>
         <h1>Ăn lành mạnh,<br /><span class="hl">sống năng động</span>,<br />phù hợp kinh tế.</h1>
-        <p class="slogan">Eat well – Study better – Live healthier</p>
+        <p class="slogan">Ăn ngon – Học tốt – Sống khỏe</p>
         <p class="lead">ULIS Healthy Bites là nền tảng đặt hộp ăn healthy dành riêng cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN. Chúng mình kết nối bạn với <b>3 bếp eat-clean</b> đã ký hợp đồng, công khai <b>calo và thành phần</b> từng món, giá chỉ từ <b>19.000đ</b>, giao đúng khung giờ ca học tới cổng trường, sảnh giảng đường và ký túc xá.</p>
         <div class="hero-actions">
           <a href="#thuc-don" class="btn btn-primary btn-lg"><i class="fa-solid fa-utensils"></i> Đặt món ngay</a>
@@ -82,7 +81,7 @@
   </section>
 
   <!-- Dải chữ chạy -->
-  <div class="marquee" aria-hidden="true">
+  <div class="marquee" aria-hidden="true" data-page="home">
     <div class="marquee-track">
       <span>ĂN XANH</span><i>✦</i><span>SỐNG KHỎE</span><i>✦</i><span>VỪA TÚI TIỀN</span><i>✦</i><span>ĐÚNG GIỜ HỌC</span><i>✦</i>
       <span>ĂN XANH</span><i>✦</i><span>SỐNG KHỎE</span><i>✦</i><span>VỪA TÚI TIỀN</span><i>✦</i><span>ĐÚNG GIỜ HỌC</span><i>✦</i>
@@ -90,10 +89,10 @@
   </div>
 
   <!-- ================= CÂU CHUYỆN ================= -->
-  <section class="section" id="cau-chuyen">
+  <section class="section" id="cau-chuyen" data-page="home">
     <div class="section-head reveal">
       <span class="eyebrow">Câu chuyện của chúng mình</span>
-      <h2>Vì sao có ULIS Healthy Bites?</h2>
+      <h2>Vì sao có <em>ULIS Healthy Bites?</em></h2>
       <p>Theo tháp nhu cầu Maslow, ăn uống là nền tảng. Nhưng với nhiều sinh viên, bữa ăn lại bị đẩy xuống cuối danh sách sau việc học, hoạt động và làm thêm. Nhóm <b>HEMEA</b> đã khảo sát <b>102 sinh viên ULIS</b> và nhận thấy:</p>
     </div>
     <div class="stats-grid">
@@ -140,12 +139,12 @@
     <div class="video-block reveal" id="video">
       <div class="video-text">
         <span class="eyebrow">Video giới thiệu</span>
-        <h3>Từ bếp đối tác tới tay sinh viên ULIS</h3>
-        <p>Cùng xem một hộp cơm healthy được nấu, đóng hộp và giao tới trường như thế nào.</p>
+        <h3>Tiếp năng lượng <em>cho thanh xuân</em></h3>
+        <p>Những ngày học kín lịch, những chuyến đi xa – thanh xuân cần một cơ thể khỏe để tận hưởng trọn vẹn.</p>
       </div>
       <div class="video-frame" id="videoFrame">
         <!-- Đặt file video vào thư mục videos/ với tên gioi-thieu.mp4 là web tự hiện -->
-        <video controls preload="metadata" poster="images/trang-chu/banner.jpg">
+        <video controls preload="metadata" playsinline poster="images/trang-chu/video-poster.jpg">
           <source src="videos/gioi-thieu.mp4" type="video/mp4" />
         </video>
         <div class="video-ph"><i class="fa-solid fa-clapperboard"></i><p>Video đang được nhóm hoàn thiện</p></div>
@@ -154,11 +153,11 @@
   </section>
 
   <!-- ================= THỰC ĐƠN ================= -->
-  <section class="section section-tint" id="thuc-don">
-    <div class="section-head reveal">
+  <section class="section section-tint page" id="thuc-don" data-page="thuc-don">
+    <div class="section-head reveal" data-bg="THỰC ĐƠN">
       <span class="eyebrow">Thực đơn ULIS Healthy Bites</span>
-      <h2>Chọn món theo bữa</h2>
-      <p>15 món chia theo bữa sáng, trưa – tối và bữa phụ. Bấm vào món để xem thành phần, dinh dưỡng và tùy chỉnh khẩu vị.</p>
+      <h2>Chọn món <em>theo bữa</em></h2>
+      <p>15 món theo bữa sáng, trưa – tối, bữa phụ và 3 combo tiết kiệm. Bấm vào món để xem thành phần và tùy chỉnh khẩu vị.</p>
     </div>
 
     <div class="filters reveal">
@@ -167,6 +166,7 @@
         <button class="tab" data-meal="sang">☀️ Bữa sáng</button>
         <button class="tab" data-meal="chinh">🍱 Trưa / Tối</button>
         <button class="tab" data-meal="phu">🍎 Bữa phụ</button>
+        <button class="tab" data-meal="combo">📦 Combo</button>
       </div>
 
       <div class="filter-row">
@@ -216,23 +216,21 @@
       <span>🥲</span><p>Chưa có món nào trong khoảng này. Thử nới rộng thanh giá nhé!</p>
       <button class="btn btn-ghost" id="resetFilters">Xóa bộ lọc</button>
     </div>
-  </section>
 
-  <!-- ================= COMBO ================= -->
-  <section class="section" id="combo">
-    <div class="section-head reveal">
-      <span class="eyebrow">Combo tiết kiệm</span>
-      <h2>Ăn cả ngày, cả tuần – giá mềm hơn</h2>
-      <p>Combo được thiết kế cân bằng dinh dưỡng theo từng nhu cầu: một ngày học, một ngày nhiều đạm, hay trọn tuần bữa trưa.</p>
+    <div class="combo-block" id="comboBlock">
+      <div class="combo-head">
+        <h3>Combo <em>tiết kiệm</em></h3>
+        <p>Ăn cả ngày, cả tuần: một ngày học, một ngày nhiều đạm, hay trọn tuần bữa trưa.</p>
+      </div>
+      <div class="combo-grid" id="comboGrid"></div>
     </div>
-    <div class="combo-grid" id="comboGrid"></div>
   </section>
 
   <!-- ================= ĐỐI TÁC BẾP ================= -->
-  <section class="section section-green" id="doi-tac">
-    <div class="section-head reveal">
+  <section class="section section-green page" id="doi-tac" data-page="doi-tac">
+    <div class="section-head reveal" data-bg="ĐỐI TÁC">
       <span class="eyebrow light">Đối tác bếp eat-clean</span>
-      <h2>Nấu bởi những bếp chúng mình tin tưởng</h2>
+      <h2>Nấu bởi những bếp <em>chúng mình tin tưởng</em></h2>
       <p>ULIS Healthy Bites không tự nấu. Chúng mình chọn lọc, kiểm tra và ký hợp đồng với 3 bếp eat-clean, mỗi bếp phụ trách một nhóm món sở trường, rồi kết nối món ăn của họ tới bạn.</p>
     </div>
 
@@ -260,10 +258,10 @@
   </section>
 
   <!-- ================= ĐÁNH GIÁ ================= -->
-  <section class="section" id="danh-gia">
-    <div class="section-head reveal">
+  <section class="section page" id="danh-gia" data-page="danh-gia">
+    <div class="section-head reveal" data-bg="ĐÁNH GIÁ">
       <span class="eyebrow">Đánh giá khách ăn thử</span>
-      <h2>Sinh viên nói gì sau khi ăn thử?</h2>
+      <h2>Sinh viên nói gì <em>sau khi ăn thử?</em></h2>
       <p>Phản hồi được thu thập sau mỗi đơn để chúng mình và đối tác bếp cải thiện món ăn.</p>
     </div>
     <div class="review-summary reveal">
@@ -275,10 +273,10 @@
   </section>
 
   <!-- ================= GIAO HÀNG & THANH TOÁN ================= -->
-  <section class="section" id="giao-hang">
-    <div class="section-head reveal">
+  <section class="section page" id="giao-hang" data-page="giao-hang">
+    <div class="section-head reveal" data-bg="GIAO HÀNG">
       <span class="eyebrow">Giao hàng & thanh toán</span>
-      <h2>Giao tận sảnh, đúng giờ ca học</h2>
+      <h2>Giao tận sảnh, <em>đúng giờ ca học</em></h2>
       <p>Giá trị đơn hàng tối thiểu: <b>30.000đ</b> (tương đương 01 suất ăn sáng hoặc 01 phần ăn lẻ).</p>
     </div>
 
@@ -291,15 +289,15 @@
     <h3 class="sub-head reveal"><i class="fa-solid fa-credit-card"></i> Phương thức thanh toán</h3>
     <div class="pay-grid" id="payGrid"></div>
 
-    <h3 class="sub-head reveal"><i class="fa-solid fa-ticket"></i> Mã giảm giá & ưu đãi cho sinh viên</h3>
+    <h3 class="sub-head reveal"><i class="fa-solid fa-ticket"></i> Ưu đãi đơn đầu tiên</h3>
     <div class="coupon-grid" id="couponGrid"></div>
   </section>
 
   <!-- ================= CẨM NANG DINH DƯỠNG ================= -->
-  <section class="section section-tint" id="cam-nang">
-    <div class="section-head reveal">
+  <section class="section section-tint page" id="cam-nang" data-page="cam-nang">
+    <div class="section-head reveal" data-bg="CẨM NANG">
       <span class="eyebrow">Cẩm nang dinh dưỡng</span>
-      <h2>Ăn khỏe – học tốt</h2>
+      <h2>Ăn khỏe – <em>học tốt</em></h2>
       <p>Mẹo nhỏ để duy trì thói quen ăn uống lành mạnh giữa lịch học bận rộn.</p>
     </div>
     <div class="tips-grid">
@@ -313,15 +311,15 @@
   </section>
 
   <!-- ================= HỎI ĐÁP ================= -->
-  <section class="section" id="hoi-dap">
-    <div class="section-head reveal">
+  <section class="section page" id="hoi-dap" data-page="hoi-dap">
+    <div class="section-head reveal" data-bg="HỎI ĐÁP">
       <span class="eyebrow">Hỏi đáp</span>
-      <h2>Bạn thắc mắc gì?</h2>
+      <h2>Bạn <em>thắc mắc</em> gì?</h2>
     </div>
     <div class="faq reveal" id="faq">
-      <details open><summary>Đặt món trước bao lâu thì nhận được?</summary><p>Mỗi bữa có hạn chốt đơn riêng: bữa sáng trước 21h00 tối hôm trước (hoặc trước 06h15 cùng ngày), bữa trưa trước 10h00, bữa phụ trước 14h00 và bữa tối trước 16h30 cùng ngày.</p></details>
+      <details open><summary>Món được giao vào những giờ nào?</summary><p>Có 4 khung giờ theo ca học: bữa sáng 06h45 – 07h30, bữa trưa 11h00 – 12h30, bữa phụ 15h00 – 17h00 và bữa tối 17h30 – 19h00.</p></details>
       <details><summary>Nhận món ở đâu, có mất phí ship không?</summary><p>Nhận miễn phí tại cổng chính ULIS. Giao tới sảnh các tòa A1, A2, B1, B2, C, Khoa Pháp hoặc KTX Ngoại ngữ phí 5.000đ (miễn phí cho đơn từ 89.000đ). Nhà trọ dưới 2 km quanh trường phí 10.000đ (miễn phí cho đơn từ 150.000đ).</p></details>
-      <details><summary>Thanh toán bằng cách nào?</summary><p>Chuyển khoản VietQR (khuyên dùng), ví MoMo, hoặc tiền mặt khi nhận hàng cho đơn dưới 150.000đ.</p></details>
+      <details><summary>Thanh toán bằng cách nào?</summary><p>Chuyển khoản VietQR (khuyên dùng) hoặc trả tiền mặt khi nhận hàng.</p></details>
       <details><summary>Mình muốn ít gia vị, không cay hoặc để sốt riêng được không?</summary><p>Được. Khi chọn món, bạn tích các tùy chỉnh khẩu vị và có thể bỏ bớt thành phần không thích. Bếp đối tác sẽ làm theo ghi chú của bạn.</p></details>
       <details><summary>Lượng calo trên web có chính xác không?</summary><p>Calo và dinh dưỡng được bếp đối tác cân định lượng theo khẩu phần chuẩn. Con số có thể chênh lệch nhẹ tùy nguyên liệu theo mùa.</p></details>
       <details><summary>Món giao trễ hoặc sai thì xử lý thế nào?</summary><p>Giao sai món, hộp bị vỡ hay thực phẩm có vấn đề: đổi mới 1-1 hoặc hoàn tiền 100% trong 24 giờ. Giao trễ quá 20 phút: tặng voucher 15.000đ cho đơn tiếp theo. Xem chi tiết ở <a href="#" data-open-policy>Chính sách đổi trả & hoàn tiền</a>.</p></details>
@@ -366,7 +364,18 @@
 </main>
 
 <!-- ================= NÚT GIỎ HÀNG NỔI ================= -->
-<button class="fab-cart" data-open-cart aria-label="Mở giỏ hàng">
+<div class="order-bar" id="orderBar">
+  <div class="order-bar-text"><b>Ăn lành mạnh mỗi ngày</b><span>Đặt trước – nhận tại cổng trường, sảnh tòa học hoặc KTX</span></div>
+  <div class="order-bar-sum"><i class="fa-solid fa-basket-shopping"></i> <span data-cart-count>0</span> món · <b id="barTotal">0đ</b></div>
+  <a href="#thuc-don" class="order-bar-link">Xem thực đơn</a>
+  <button class="order-bar-btn" data-open-cart>Đặt món <i class="fa-solid fa-arrow-right"></i></button>
+</div>
+<div class="quick-side" aria-label="Lối tắt">
+  <a href="#thuc-don"><i class="fa-solid fa-bowl-food"></i><span>Thực đơn</span></a>
+  <a href="#giao-hang"><i class="fa-solid fa-ticket"></i><span>Ưu đãi</span></a>
+  <button type="button" id="toTop"><i class="fa-solid fa-arrow-up"></i><span>Lên đầu</span></button>
+</div>
+<button class="fab-cart" data-open-cart aria-label="Mở giỏ hàng" hidden>
   <i class="fa-solid fa-basket-shopping"></i><span class="cart-count" data-cart-count>0</span>
 </button>
 
@@ -430,19 +439,21 @@
       <form class="checkout" id="checkoutForm" novalidate>
         <h4>Thông tin nhận món</h4>
         <div class="field-row">
-          <label>Họ và tên *<input name="name" required placeholder="VD: Nguyễn Minh Anh" /></label>
-          <label>Số điện thoại (Zalo) *<input name="phone" required inputmode="numeric" maxlength="12" placeholder="10 số – shipper liên hệ khi tới" /></label>
+          <label>Họ và tên<input name="name" placeholder="VD: Nguyễn Minh Anh" /></label>
+          <label>Số điện thoại (Zalo)<input name="phone" inputmode="numeric" maxlength="12" placeholder="Shipper liên hệ khi tới" /></label>
         </div>
         <div class="field-row">
           <label>Ngày nhận<select name="day" id="daySelect"></select></label>
-          <label>Điểm nhận hàng *<select name="point" id="pointSelect"></select></label>
+          <label>Điểm nhận hàng<select name="point" id="pointSelect"></select></label>
         </div>
         <small class="ship-hint" id="shipHint"></small>
         <label>Chi tiết phòng / tòa<input name="room" placeholder="VD: Sảnh tầng 1 nhà A2 hoặc Phòng 304 KTX" /></label>
-        <label>Khung giờ nhận hàng *</label>
+        <label>Khung giờ nhận hàng</label>
         <div class="slots" id="slotList"></div>
         <label>Tùy chỉnh khẩu vị <small>(áp dụng cho cả đơn)</small></label>
         <div class="taste" id="orderTaste"></div>
+        <label>Lấy dụng cụ ăn (đũa, thìa)?</label>
+        <div class="pay cutlery" id="cutleryList"></div>
 
         <div class="coupon">
           <input id="couponInput" placeholder="Nhập mã ưu đãi (VD: ULISNEW20)" />
@@ -450,9 +461,8 @@
         </div>
         <small class="coupon-msg" id="couponMsg"></small>
 
-        <h4>Phương thức thanh toán *</h4>
+        <h4>Phương thức thanh toán</h4>
         <div class="pay" id="payList"></div>
-        <small class="cod-msg" id="codMsg"></small>
 
         <label>Ghi chú thêm<textarea name="note" rows="2" placeholder="VD: Gọi trước 5 phút, lấy thêm đũa thìa gỗ..."></textarea></label>
 
@@ -476,8 +486,8 @@
   <div class="modal-box success-box" role="dialog" aria-modal="true">
     <div class="confetti" id="confetti"></div>
     <div class="success-icon"><i class="fa-solid fa-check"></i></div>
-    <h3>Đặt hàng thành công!</h3>
-    <p>Mã đơn của bạn là <b id="orderCode"></b>. Nhóm HEMEA đã ghi nhận đơn và sẽ xác nhận qua Zalo/SĐT trước giờ giao.</p>
+    <h3>Đã đặt món thành công!</h3>
+    <p>Đơn hàng <b id="orderCode"></b> đang được chuẩn bị… Nhóm HEMEA sẽ xác nhận qua Zalo/SĐT trước giờ giao.</p>
     <div class="order-summary" id="orderSummary"></div>
     <div class="qr-demo" id="qrDemo"></div>
     <p class="demo-note">Đây là bản demo phục vụ thuyết trình, đơn hàng chưa được gửi tới bếp đối tác.</p>
