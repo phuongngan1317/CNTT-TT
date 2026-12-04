@@ -10,8 +10,11 @@ index.html        → khung trang (các phần: hero, câu chuyện, thực đơ
 css/style.css     → giao diện (màu sắc ở đầu file, trong :root)
 js/data.js        → DỮ LIỆU: thực đơn, giá, calo, đối tác, combo, đánh giá, điểm nhận, khung giờ, mã giảm giá
 js/app.js         → xử lý tương tác (lọc, giỏ hàng, đặt món demo…) – thường không cần sửa
-images/mon/       → ảnh món ăn
+images/mon/       → ảnh món ăn (mon-01.jpg … mon-15.jpg, theo số thứ tự món)
 images/doi-tac/   → logo đối tác bếp
+images/meo/       → ảnh 6 mẹo ăn khỏe
+images/trang-chu/ → banner, logo, favicon
+videos/           → video giới thiệu (đặt tên gioi-thieu.mp4)
 ```
 
 ## Sửa nội dung nhanh
@@ -22,7 +25,8 @@ images/doi-tac/   → logo đối tác bếp
 | Tên nhãn hàng eat-clean, logo, chứng nhận | `js/data.js` → `PARTNERS` |
 | Combo | `js/data.js` → `COMBOS` |
 | Đánh giá khách ăn thử | `js/data.js` → `REVIEWS` (đổi `sample: false` khi là phản hồi thật) |
-| Điểm nhận, khung giờ | `js/data.js` → `PICKUP_POINTS`, `TIME_SLOTS` |
+| Điểm nhận, khung giờ, phí ship | `js/data.js` → `PICKUP_POINTS`, `TIME_SLOTS`, `SHIP_ZONES` |
+| Mã giảm giá, thanh toán | `js/data.js` → `COUPONS`, `PAYMENTS` |
 | Màu chủ đạo | `css/style.css` → `:root` |
 | Chữ ở các phần giới thiệu, hỏi đáp, liên hệ, link Facebook/TikTok | `index.html` |
 

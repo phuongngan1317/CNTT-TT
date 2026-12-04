@@ -2,233 +2,309 @@
    ULIS HEALTHY BITES – DỮ LIỆU CỦA WEB
    ---------------------------------------------------------
    👉 Nhóm chỉ cần sửa file NÀY để đổi thực đơn, giá, calo,
-      đối tác, combo, đánh giá... không cần đụng tới code khác.
+      đối tác, combo, đánh giá, phí ship, mã giảm giá...
+      không cần đụng tới code khác.
 
-   Ảnh món ăn: bỏ ảnh vào thư mục images/mon/ và ghi đúng tên
-   file ở trường "img". Nếu chưa có ảnh, web tự hiện ảnh minh
-   họa bằng biểu tượng (emoji) nên không bị lỗi.
+   Ảnh món ăn: images/mon/mon-01.jpg … mon-15.jpg (đánh số
+   theo đúng số thứ tự món trong menu). Nếu thiếu ảnh, web tự
+   hiện hình minh họa bằng emoji nên không bị lỗi.
    ========================================================= */
 
-/* ---------- ĐỐI TÁC BẾP EAT-CLEAN ----------
-   Thay "name", "specialty", "address"... bằng thông tin thật
-   của nhãn hàng đã ký hợp đồng. Logo: bỏ file vào images/doi-tac/
-   và ghi tên file ở "logo" (để trống thì hiện chữ cái đầu). */
+/* ---------- ĐỐI TÁC BẾP ---------- */
 const PARTNERS = [
   {
     id: "p1",
-    name: "Đối tác 1 – Bếp Eat-clean",
-    short: "Đối tác 1",
-    logo: "images/doi-tac/doi-tac-1.png",
-    color: "#7FB548",
-    specialty: "Cơm gạo lứt, ức gà, cá – các món nhiều đạm",
-    address: "Cầu Giấy, Hà Nội",
-    since: "Hợp tác từ 11/2026",
-    certs: ["Giấy chứng nhận ATTP", "Nguyên liệu có nguồn gốc rõ ràng"],
+    name: "Bếp E.dep",
+    short: "Bếp E.dep",
+    tagline: "Chuyên Bữa Sáng & Món Sợi Eat-Clean",
+    logo: "images/doi-tac/doi-tac-1.jpg",
+    color: "#2f6b1f",
+    info: "Khu vực: Xuân Đỉnh, Hà Nội (giao nhanh 15–20 phút tới khu vực Cầu Giấy)",
+    infoIcon: "fa-location-dot",
+    intro: "Chuyên gia bữa sáng dinh dưỡng và các dòng bún, mì sợi ít calo giúp sinh viên nạp năng lượng nhanh gọn, nhẹ bụng trước giờ lên lớp.",
+    commitments: [
+      { title: "Nguyên liệu chuẩn sạch", text: "Bánh mì nguyên cám 100%, sợi nưa kiểm soát đường huyết, sốt mè rang & sữa chua tự pha ít béo." },
+      { title: "Chế biến mới mỗi sáng", text: "Làm nóng theo đơn đặt trước, tách riêng nước sốt để giữ trọn độ giòn tươi của rau củ và vỏ bánh." },
+    ],
+    role: "Nhóm bữa sáng & món sợi",
   },
   {
     id: "p2",
-    name: "Đối tác 2 – Bếp Chay & Salad",
-    short: "Đối tác 2",
-    logo: "images/doi-tac/doi-tac-2.png",
-    color: "#E7A33E",
-    specialty: "Salad, poke bowl, món chay theo mùa",
-    address: "Cầu Giấy, Hà Nội",
-    since: "Hợp tác từ 11/2026",
-    certs: ["Giấy chứng nhận ATTP", "Rau củ VietGAP"],
+    name: "Bếp nhà Min",
+    short: "Bếp nhà Min",
+    tagline: "Chuyên Cơm Healthy Cân Bằng Dinh Dưỡng",
+    logo: "images/doi-tac/doi-tac-2.jpg",
+    color: "#76a828",
+    info: "Tiêu chuẩn: Bếp trung tâm chuyên dụng, vận hành khép kín một chiều",
+    infoIcon: "fa-shield-halved",
+    intro: "Đơn vị chuyên sâu về cơm gạo lứt và khẩu phần giàu đạm, mang đến bữa trưa – tối ngon miệng, chuẩn khoa học như cơm nhà nấu.",
+    commitments: [
+      { title: "Bếp khép kín chuẩn VSATTP", text: "Tách biệt hoàn toàn khu sơ chế sống và khu nấu chín; thực phẩm tươi nhập mới mỗi ngày, không dùng đồ đông lạnh lưu kho." },
+      { title: "Chuẩn xác từng Macro", text: "Cân định lượng điện tử từng phần tinh bột – đạm – rau, chế biến ít dầu ô liu và gia vị giảm muối." },
+    ],
+    role: "Toàn bộ thực đơn cơm chính",
   },
   {
     id: "p3",
-    name: "Đối tác 3 – Tiệm Bữa Sáng & Ăn Vặt Lành Mạnh",
-    short: "Đối tác 3",
-    logo: "images/doi-tac/doi-tac-3.png",
-    color: "#D9706B",
-    specialty: "Bánh mì nguyên cám, bún – mì sợi nưa, trái cây, sữa chua",
-    address: "Bắc Từ Liêm, Hà Nội",
-    since: "Hợp tác từ 12/2026",
-    certs: ["Giấy chứng nhận ATTP", "Bao bì thân thiện môi trường"],
+    name: "Bếp nhà Gừng",
+    short: "Bếp nhà Gừng",
+    tagline: "Chuyên Nước Ép & Bữa Phụ Lành Mạnh",
+    logo: "images/doi-tac/doi-tac-3.jpg",
+    color: "#b9b25a",
+    info: "Tiêu chuẩn: Xưởng sơ chế lạnh & pha chế đồ uống tươi nguyên chất",
+    infoIcon: "fa-snowflake",
+    intro: "Cung cấp vitamin, chất xơ và lợi khuẩn tự nhiên từ trái cây tươi theo mùa cùng sữa chua yến mạch giúp duy trì sự tỉnh táo suốt ngày dài.",
+    commitments: [
+      { title: "Cam kết 3 Không", text: "Không đường tinh luyện, không pha loãng nước, không chất bảo quản." },
+      { title: "Công nghệ ép chậm & ủ lạnh", text: "Giữ trọn enzyme tự nhiên từ cam, cà rốt; trái cây gọt cắt trong phòng lạnh và bảo quản chuẩn 2–4°C." },
+    ],
+    role: "Nhóm trái cây, sữa chua & nước ép",
   },
 ];
 
 /* ---------- THỰC ĐƠN ----------
    meal: "sang" (bữa sáng) | "chinh" (trưa/tối) | "phu" (bữa phụ)
-   price: giá (đồng)  •  kcal: calo  •  protein/carb/fat: gam
-   tags: "ban-chay" | "it-calo" | "giau-dam" | "chay" | "moi"
+   price: giá (đồng) • kcal: calo • protein/carb/fat/fiber: gam
+   label: nhãn hiển thị trên ảnh món (VD "Bán chạy", "Mới")
+   tags (dùng cho bộ lọc): "ban-chay" | "it-calo" | "giau-dam" | "chay" | "moi"
    partner: id của đối tác ở trên (p1, p2, p3)                   */
 const MENU = [
-  /* ===== BỮA SÁNG ===== */
+  /* ===== BỮA SÁNG (Healthy Breakfast) ===== */
   {
-    id: "m1", meal: "sang", partner: "p3",
-    name: "Bánh mì nguyên cám kẹp gà & trứng",
-    desc: "Bánh mì nguyên cám giòn, ức gà xé, trứng ốp, xà lách và dưa leo.",
-    ingredients: ["Bánh mì nguyên cám", "Ức gà xé", "Trứng gà", "Xà lách", "Dưa leo", "Sốt sữa chua"],
-    price: 35000, kcal: 380, protein: 26, carb: 40, fat: 11,
-    tags: ["ban-chay", "giau-dam"], emoji: "🥪", img: "images/mon/banh-mi-ga.jpg",
+    id: "m1", no: 1, meal: "sang", partner: "p1",
+    name: "Bánh mì nguyên cám kẹp trứng và rau xanh",
+    ingredients: ["Bánh mì nguyên cám", "Trứng ốp la", "Dưa leo", "Xà lách", "Sốt mè rang ít béo"],
+    price: 30000, kcal: 350, protein: 18, carb: 42, fat: 12, fiber: 6,
+    label: "Bán chạy", tags: ["ban-chay"], emoji: "🥪", img: "images/mon/mon-01.jpg",
   },
   {
-    id: "m2", meal: "sang", partner: "p3",
-    name: "Bún sợi nưa bò & rau củ",
-    desc: "Sợi nưa ít calo, thịt bò thăn, cà rốt, giá đỗ và nước dùng thanh nhẹ.",
-    ingredients: ["Bún sợi nưa", "Thịt bò thăn", "Cà rốt", "Giá đỗ", "Hành lá", "Rau thơm"],
-    price: 39000, kcal: 320, protein: 24, carb: 28, fat: 9,
-    tags: ["it-calo"], emoji: "🍜", img: "images/mon/bun-nua-bo.jpg",
+    id: "m2", no: 2, meal: "sang", partner: "p1",
+    name: "Bánh mì nguyên cám kẹp ức gà và rau củ",
+    ingredients: ["Bánh mì nguyên cám", "Ức gà áp chảo", "Cà chua", "Xà lách", "Dưa leo", "Sốt sữa chua"],
+    price: 35000, kcal: 380, protein: 28, carb: 43, fat: 10, fiber: 7,
+    label: "Giàu protein", tags: ["giau-dam"], emoji: "🥪", img: "images/mon/mon-02.jpg",
   },
   {
-    id: "m3", meal: "sang", partner: "p3",
-    name: "Mì sợi nưa xào nấm (chay)",
-    desc: "Mì nưa xào nấm đùi gà, cải thìa và đậu hũ non – nhẹ bụng cho tiết sáng.",
-    ingredients: ["Mì sợi nưa", "Nấm đùi gà", "Cải thìa", "Đậu hũ non", "Dầu mè"],
-    price: 30000, kcal: 290, protein: 14, carb: 32, fat: 10,
-    tags: ["chay", "it-calo"], emoji: "🍝", img: "images/mon/mi-nua-nam.jpg",
+    id: "m3", no: 3, meal: "sang", partner: "p1",
+    name: "Bún sợi nưa trộn ức gà và rau củ",
+    ingredients: ["Bún sợi nưa", "Ức gà xé", "Cà rốt", "Dưa leo", "Rau thơm", "Nước trộn chua ngọt"],
+    price: 35000, kcal: 280, protein: 25, carb: 25, fat: 7, fiber: 8,
+    label: "Ít năng lượng", tags: ["it-calo"], emoji: "🍜", img: "images/mon/mon-03.jpg",
   },
 
-  /* ===== BỮA TRƯA / TỐI – TIẾT KIỆM (30.000 – 40.000đ) ===== */
+  /* ===== BỮA TRƯA VÀ BỮA TỐI (Healthy Meals) ===== */
   {
-    id: "m4", meal: "chinh", partner: "p1",
-    name: "Cơm gạo lứt ức gà áp chảo",
-    desc: "Ức gà áp chảo mềm, cơm gạo lứt, bông cải luộc và trứng lòng đào.",
-    ingredients: ["Cơm gạo lứt", "Ức gà áp chảo", "Bông cải xanh", "Cà rốt", "Trứng lòng đào"],
-    price: 35000, kcal: 480, protein: 38, carb: 52, fat: 12,
-    tags: ["ban-chay", "giau-dam"], emoji: "🍱", img: "images/mon/com-uc-ga.jpg",
+    id: "m4", no: 4, meal: "chinh", partner: "p1",
+    name: "Mì sợi nưa xào trứng và tôm",
+    ingredients: ["Mì sợi nưa", "Tôm tươi", "Trứng", "Cải thìa", "Cà rốt", "Tỏi", "Dầu ô liu"],
+    price: 39000, kcal: 290, protein: 24, carb: 18, fat: 12, fiber: 5,
+    label: "Mới", tags: ["moi", "it-calo"], emoji: "🍝", img: "images/mon/mon-04.jpg",
   },
   {
-    id: "m5", meal: "chinh", partner: "p2",
-    name: "Cơm gạo lứt đậu hũ sốt cà (chay)",
-    desc: "Đậu hũ chiên không dầu sốt cà chua, rau muống xào tỏi và cơm gạo lứt.",
-    ingredients: ["Cơm gạo lứt", "Đậu hũ", "Sốt cà chua", "Rau muống", "Tỏi"],
-    price: 32000, kcal: 420, protein: 18, carb: 58, fat: 12,
-    tags: ["chay"], emoji: "🍛", img: "images/mon/com-dau-hu.jpg",
+    id: "m5", no: 5, meal: "chinh", partner: "p2",
+    name: "Cơm gạo lứt ức gà áp chảo và rau củ",
+    ingredients: ["Gạo lứt", "Ức gà áp chảo", "Bông cải xanh", "Cà rốt", "Đậu que", "Dầu ô liu"],
+    price: 39000, kcal: 450, protein: 35, carb: 48, fat: 12, fiber: 8,
+    label: "Bán chạy", tags: ["ban-chay", "giau-dam"], emoji: "🍱", img: "images/mon/mon-05.jpg",
   },
   {
-    id: "m6", meal: "chinh", partner: "p1",
-    name: "Cơm gạo lứt trứng cuộn rau củ",
-    desc: "Trứng cuộn cà rốt – hành lá, đậu que luộc và cơm gạo lứt. Rẻ mà đủ chất.",
-    ingredients: ["Cơm gạo lứt", "Trứng gà", "Cà rốt", "Hành lá", "Đậu que"],
-    price: 30000, kcal: 430, protein: 20, carb: 55, fat: 14,
-    tags: ["it-calo"], emoji: "🍳", img: "images/mon/com-trung-cuon.jpg",
-  },
-
-  /* ===== BỮA TRƯA / TỐI – TIÊU CHUẨN (41.000 – 50.000đ) ===== */
-  {
-    id: "m7", meal: "chinh", partner: "p1",
-    name: "Cá basa sốt chanh dây & khoai lang",
-    desc: "Phi lê cá basa nướng sốt chanh dây, khoai lang mật và salad dưa leo.",
-    ingredients: ["Cá basa phi lê", "Sốt chanh dây", "Khoai lang mật", "Dưa leo", "Xà lách"],
-    price: 45000, kcal: 460, protein: 32, carb: 48, fat: 14,
-    tags: ["moi"], emoji: "🐟", img: "images/mon/ca-basa.jpg",
+    id: "m6", no: 6, meal: "chinh", partner: "p2",
+    name: "Cơm gạo lứt cá hồi áp chảo và bông cải",
+    ingredients: ["Gạo lứt", "Cá hồi áp chảo", "Bông cải xanh", "Bí đỏ", "Mè rang"],
+    price: 59000, kcal: 520, protein: 32, carb: 48, fat: 20, fiber: 7,
+    label: "Cao cấp", tags: ["giau-dam"], emoji: "🍣", img: "images/mon/mon-06.jpg",
   },
   {
-    id: "m8", meal: "chinh", partner: "p1",
-    name: "Bò xào bông cải & cơm gạo lứt",
-    desc: "Thăn bò xào bông cải, ớt chuông, cơm gạo lứt – nhiều sắt cho ngày học dài.",
-    ingredients: ["Thăn bò", "Bông cải xanh", "Ớt chuông", "Cơm gạo lứt", "Tỏi"],
-    price: 49000, kcal: 520, protein: 36, carb: 50, fat: 18,
-    tags: ["giau-dam"], emoji: "🥩", img: "images/mon/bo-xao.jpg",
+    id: "m7", no: 7, meal: "chinh", partner: "p2",
+    name: "Cơm gạo lứt thịt heo nạc xào nấm và rau",
+    ingredients: ["Gạo lứt", "Thịt heo nạc", "Nấm hương", "Cải ngọt", "Cà rốt", "Dầu thực vật"],
+    price: 39000, kcal: 460, protein: 30, carb: 49, fat: 13, fiber: 7,
+    label: "", tags: [], emoji: "🍛", img: "images/mon/mon-07.jpg",
   },
   {
-    id: "m9", meal: "chinh", partner: "p2",
-    name: "Salad ức gà sốt mè rang",
-    desc: "Xà lách, cà chua bi, bắp, ức gà nướng và sốt mè rang ít đường.",
-    ingredients: ["Xà lách romaine", "Ức gà nướng", "Cà chua bi", "Bắp ngọt", "Sốt mè rang ít đường"],
-    price: 42000, kcal: 350, protein: 30, carb: 22, fat: 15,
-    tags: ["it-calo", "ban-chay"], emoji: "🥗", img: "images/mon/salad-uc-ga.jpg",
-  },
-
-  /* ===== BỮA TRƯA / TỐI – CAO CẤP (trên 50.000đ) ===== */
-  {
-    id: "m10", meal: "chinh", partner: "p2",
-    name: "Cá hồi áp chảo & hạt diêm mạch",
-    desc: "Cá hồi Na Uy áp chảo, hạt diêm mạch (quinoa), măng tây và sốt chanh.",
-    ingredients: ["Cá hồi", "Hạt diêm mạch", "Măng tây", "Cà chua bi", "Sốt chanh"],
-    price: 69000, kcal: 540, protein: 38, carb: 40, fat: 24,
-    tags: ["giau-dam"], emoji: "🍣", img: "images/mon/ca-hoi.jpg",
+    id: "m8", no: 8, meal: "chinh", partner: "p2",
+    name: "Cơm gạo lứt đậu phụ sốt nấm và rau củ",
+    ingredients: ["Gạo lứt", "Đậu phụ", "Nấm đùi gà", "Bông cải", "Cà rốt", "Mè rang"],
+    price: 35000, kcal: 420, protein: 20, carb: 52, fat: 12, fiber: 9,
+    label: "Thuần thực vật", tags: ["chay"], emoji: "🌱", img: "images/mon/mon-08.jpg",
   },
   {
-    id: "m11", meal: "chinh", partner: "p2",
-    name: "Poke bowl tôm & bơ",
-    desc: "Tôm luộc, bơ sáp, đậu nành Nhật, rong biển và cơm gạo lứt trộn mè.",
-    ingredients: ["Tôm", "Bơ sáp", "Đậu nành Nhật", "Rong biển", "Cơm gạo lứt", "Mè rang"],
-    price: 59000, kcal: 480, protein: 28, carb: 46, fat: 19,
-    tags: ["moi"], emoji: "🥑", img: "images/mon/poke-tom.jpg",
+    id: "m9", no: 9, meal: "chinh", partner: "p2",
+    name: "Cơm trắng gà sả áp chảo và rau luộc",
+    ingredients: ["Cơm trắng", "Đùi gà lọc da", "Sả", "Cải thìa", "Bí xanh", "Nước mắm ít muối"],
+    price: 32000, kcal: 470, protein: 32, carb: 52, fat: 13, fiber: 5,
+    label: "Tiết kiệm", tags: [], emoji: "🍗", img: "images/mon/mon-09.jpg",
+  },
+  {
+    id: "m10", no: 10, meal: "chinh", partner: "p2",
+    name: "Cơm gạo lứt tôm xào rau củ và bí đỏ",
+    ingredients: ["Gạo lứt", "Tôm tươi", "Bí đỏ", "Đậu Hà Lan", "Cà rốt", "Bông cải xanh"],
+    price: 45000, kcal: 430, protein: 28, carb: 50, fat: 9, fiber: 8,
+    label: "Mới", tags: ["moi"], emoji: "🍤", img: "images/mon/mon-10.jpg",
+  },
+  {
+    id: "m11", no: 11, meal: "chinh", partner: "p2",
+    name: "Cơm gạo lứt bò xào bông cải và nấm",
+    ingredients: ["Gạo lứt", "Thịt bò nạc", "Bông cải xanh", "Nấm", "Hành tây", "Dầu ô liu"],
+    price: 49000, kcal: 490, protein: 34, carb: 49, fat: 15, fiber: 7,
+    label: "Giàu sắt", tags: ["giau-dam"], emoji: "🥩", img: "images/mon/mon-11.jpg",
   },
 
-  /* ===== BỮA PHỤ ===== */
+  /* ===== BỮA PHỤ (Healthy Snacks & Drinks) ===== */
   {
-    id: "m12", meal: "phu", partner: "p3",
+    id: "m12", no: 12, meal: "phu", partner: "p3",
     name: "Hộp trái cây tươi theo mùa",
-    desc: "Ổi, dưa hấu, thanh long, táo… thay đổi theo mùa, cắt sẵn tiện mang theo.",
-    ingredients: ["Trái cây theo mùa (4 loại)"],
-    price: 20000, kcal: 150, protein: 2, carb: 35, fat: 1,
-    tags: ["it-calo", "chay"], emoji: "🍉", img: "images/mon/trai-cay.jpg",
+    ingredients: ["Ổi", "Dưa hấu", "Thanh long", "Dứa", "Trái cây theo mùa"],
+    price: 19000, kcal: 120, protein: 2, carb: 28, fat: 0.5, fiber: 4,
+    label: "Bán chạy", tags: ["ban-chay", "it-calo", "chay"], emoji: "🍉", img: "images/mon/mon-12.jpg",
   },
   {
-    id: "m13", meal: "phu", partner: "p3",
-    name: "Sữa chua Hy Lạp, granola & hạt",
-    desc: "Sữa chua Hy Lạp không đường, granola yến mạch, hạt điều và mật ong.",
-    ingredients: ["Sữa chua Hy Lạp", "Granola yến mạch", "Hạt điều", "Mật ong"],
-    price: 25000, kcal: 220, protein: 14, carb: 26, fat: 7,
-    tags: ["ban-chay"], emoji: "🥣", img: "images/mon/sua-chua.jpg",
+    id: "m13", no: 13, meal: "phu", partner: "p3",
+    name: "Sữa chua Hy Lạp trái cây và yến mạch",
+    ingredients: ["Sữa chua Hy Lạp không đường", "Chuối", "Dâu tây", "Yến mạch", "Hạt chia"],
+    price: 29000, kcal: 210, protein: 12, carb: 29, fat: 6, fiber: 5,
+    label: "Giàu protein", tags: ["giau-dam"], emoji: "🥣", img: "images/mon/mon-13.jpg",
   },
   {
-    id: "m14", meal: "phu", partner: "p2",
-    name: "Sinh tố xanh cải bó xôi – chuối",
-    desc: "Cải bó xôi, chuối, táo xanh và sữa hạt – không thêm đường.",
-    ingredients: ["Cải bó xôi", "Chuối", "Táo xanh", "Sữa hạt"],
-    price: 25000, kcal: 180, protein: 5, carb: 36, fat: 3,
-    tags: ["chay", "moi"], emoji: "🥤", img: "images/mon/sinh-to-xanh.jpg",
+    id: "m14", no: 14, meal: "phu", partner: "p3",
+    name: "Nước ép cam cà rốt nguyên chất",
+    ingredients: ["Cam tươi", "Cà rốt", "Nước lọc", "Không thêm đường"],
+    price: 25000, kcal: 110, protein: 2, carb: 25, fat: 0.3, fiber: 1,
+    label: "Không thêm đường", tags: ["it-calo", "chay"], emoji: "🥕", img: "images/mon/mon-14.jpg",
+  },
+  {
+    id: "m15", no: 15, meal: "phu", partner: "p3",
+    name: "Yến mạch ngâm sữa chua và hạt chia",
+    ingredients: ["Yến mạch", "Sữa chua không đường", "Sữa tươi ít béo", "Hạt chia", "Chuối"],
+    price: 25000, kcal: 230, protein: 10, carb: 34, fat: 7, fiber: 6,
+    label: "No lâu", tags: [], emoji: "🥛", img: "images/mon/mon-15.jpg",
   },
 ];
 
 /* ---------- COMBO ----------
-   items: danh sách id món trong combo  •  price: giá combo */
+   items: danh sách { role (bữa/ngày), id món }  •  price: giá combo
+   unit: đơn vị hiển thị sau giá  •  labels: các nhãn                 */
 const COMBOS = [
   {
-    id: "c1", name: "Combo Tiết kiệm 1 ngày", emoji: "💚",
-    desc: "Bữa sáng + bữa trưa + bữa phụ cho ngày học kín lịch.",
-    items: ["m3", "m6", "m12"], price: 72000, badge: "Rẻ nhất",
+    id: "c1", name: "Combo Tiết kiệm 1 ngày", sub: "Combo sinh viên", emoji: "💚",
+    price: 89000, unit: "/ngày",
+    labels: ["Bán chạy", "Tiết kiệm", "Phù hợp sinh viên"],
+    desc: "Combo cung cấp đầy đủ năng lượng cho một ngày học tập với mức giá hợp lý, bao gồm bữa sáng nhanh gọn, bữa trưa no lâu và bữa phụ lành mạnh.",
+    items: [
+      { role: "Bữa sáng", id: "m1" },
+      { role: "Bữa trưa", id: "m9" },
+      { role: "Bữa phụ", id: "m12" },
+    ],
   },
   {
-    id: "c2", name: "Combo Giàu đạm", emoji: "💪",
-    desc: "Cho bạn tập gym hoặc chạy bộ – nhiều đạm, no lâu.",
-    items: ["m1", "m4", "m13"], price: 88000, badge: "Bán chạy",
+    id: "c2", name: "Combo Giàu đạm", sub: "Combo năng lượng", emoji: "💪",
+    price: 119000, unit: "/ngày",
+    labels: ["Giàu protein", "Lựa chọn lành mạnh", "Được yêu thích"],
+    desc: "Dành cho sinh viên có lịch học bận rộn, người tập luyện hoặc muốn duy trì chế độ ăn giàu đạm, cân bằng.",
+    items: [
+      { role: "Bữa sáng", id: "m2" },
+      { role: "Bữa trưa", id: "m11" },
+      { role: "Bữa phụ", id: "m13" },
+    ],
   },
   {
-    id: "c3", name: "Combo Tuần 5 bữa trưa", emoji: "📅",
-    desc: "5 bữa trưa Thứ 2 – Thứ 6, thực đơn luân phiên, giao đúng giờ nghỉ.",
-    items: ["m4", "m5", "m7", "m9", "m6"], price: 169000, badge: "Tiết kiệm 15%",
+    id: "c3", name: "Combo Tuần 5 bữa trưa", sub: "Cơm trưa cả tuần", emoji: "📅",
+    price: 225000, unit: "/5 hộp", note: "~45.000đ/hộp",
+    labels: ["Đặt trước", "Tiết kiệm", "Khách hàng yêu thích"],
+    desc: "Combo giúp sinh viên tiết kiệm thời gian chuẩn bị bữa trưa trong tuần, mỗi ngày một món khác nhau để đảm bảo sự đa dạng dinh dưỡng.",
+    items: [
+      { role: "Thứ 2", id: "m5" },
+      { role: "Thứ 3", id: "m9" },
+      { role: "Thứ 4", id: "m6" },
+      { role: "Thứ 5", id: "m11" },
+      { role: "Thứ 6", id: "m10" },
+    ],
   },
 ];
 
 /* ---------- ĐÁNH GIÁ ----------
-   ⚠️ Đây là đánh giá MINH HỌA. Sau buổi ăn thử (pilot 01/2027),
+   ⚠️ Đây là đánh giá MINH HỌA (sample: true). Sau buổi ăn thử,
    thay bằng phản hồi thật của khách (có sự đồng ý của họ) và
-   đổi sample: false. */
+   đổi sample: false. Muốn có ảnh: thêm photo: "images/danh-gia/ten-file.jpg" */
 const REVIEWS = [
-  { name: "Sinh viên K59 – Khoa Anh", stars: 5, dish: "Cơm gạo lứt ức gà áp chảo",
-    text: "Gà mềm, không bị khô, phần ăn vừa đủ no cho buổi chiều có 2 ca học.", sample: true },
-  { name: "Sinh viên K60 – Khoa Hàn", stars: 4, dish: "Salad ức gà sốt mè rang",
-    text: "Sốt mè rang ít ngọt, rau tươi. Mong có thêm lựa chọn sốt cay.", sample: true },
-  { name: "Sinh viên K58 – Khoa Pháp", stars: 5, dish: "Combo Tiết kiệm 1 ngày",
-    text: "Đặt từ tối hôm trước, sáng ra cổng trường lấy luôn, rất tiện.", sample: true },
+  {
+    name: "Trần Minh Anh", info: "QH2025.E5 – Khoa Tiếng Anh", stars: 5,
+    dish: "Cơm gạo lứt ức gà áp chảo và rau củ (39.000đ)",
+    text: "Hôm nào học thông 2 ca ở nhà A2 mình đều đặt trước lúc 9h30, tan lớp xuống sảnh lấy cơm vẫn ấm nóng. Ức gà mềm không bị khô, ghi rõ 450 kcal nên ăn giữ dáng rất yên tâm.",
+    sample: true,
+  },
+  {
+    name: "Lê Hoàng Nam", info: "QH2024.C2 – Khoa Tiếng Trung", stars: 5,
+    dish: "Combo Giàu đạm (119.000đ/ngày)",
+    text: "Mình tập gym nên ngại ăn cơm quán ngoài cổng vì nhiều dầu mỡ. Đặt Combo Giàu đạm tính ra kinh tế hơn mua lẻ ở quán eat-clean mà đủ cả 3 bữa sáng - trưa - phụ.",
+    sample: true,
+  },
+  {
+    name: "Phạm Khánh Linh", info: "QH2025.J1 – Khoa Tiếng Nhật", stars: 4,
+    dish: "Bánh mì nguyên cám kẹp trứng và rau xanh (30.000đ)",
+    text: "Sáng vội vào ca 1 không kịp nấu, lấy hộp ngay cổng trường lúc 6h50 rất tiện. Mình note để sốt mè rang riêng và bếp làm đúng yêu cầu, chỉ mong nhóm sớm thêm nhiều vị sốt hơn.",
+    sample: true,
+  },
+  {
+    name: "Nguyễn Thu Hà", info: "QH2023.K4 – Khoa Tiếng Hàn", stars: 5,
+    dish: "Combo Tuần 5 bữa trưa (225.000đ)",
+    text: "Ở KTX không nấu ăn được nên mình đặt luôn gói 5 bữa trưa cho đỡ phải nghĩ hôm nay ăn gì. Thứ 4 có cơm cá hồi áp chảo rất xứng đáng, chia trung bình chỉ 45.000đ/bữa.",
+    sample: true,
+  },
 ];
 
-/* ---------- ĐIỂM NHẬN & KHUNG GIỜ ---------- */
+/* ---------- GIAO HÀNG ---------- */
+const MIN_ORDER = 30000; // đơn tối thiểu (≈ 1 suất ăn sáng hoặc 1 phần ăn lẻ)
+
+/* Khu vực giao & phí ship
+   freeFrom: miễn phí khi đơn từ số tiền này • freeBoxes: miễn phí khi đặt từ N hộp
+   freeCombo: miễn phí khi trong đơn có combo                              */
+const SHIP_ZONES = {
+  cong:   { name: "Điểm nhận cố định", place: "Cổng chính ULIS (Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội)", fee: 0, rule: "Áp dụng cho mọi đơn hàng", icon: "fa-school" },
+  noikhu: { name: "Nội khu giảng đường ULIS", place: "Sảnh các tòa A1, A2, B1, B2, C, Khoa Pháp", fee: 5000, freeFrom: 89000, freeBoxes: 2, rule: "Miễn phí cho đơn từ 89.000đ hoặc nhóm đặt từ 2 hộp", icon: "fa-building-columns" },
+  ktx:    { name: "Ký túc xá", place: "Cổng / Sảnh Ký túc xá Ngoại ngữ (ULIS)", fee: 5000, freeFrom: 89000, freeCombo: true, rule: "Miễn phí cho đơn từ 89.000đ hoặc khi đặt Combo", icon: "fa-bed" },
+  lancan: { name: "Khu vực lân cận", place: "Nhà trọ trong bán kính dưới 2 km quanh số 2 Phạm Văn Đồng", fee: 10000, freeFrom: 150000, rule: "Miễn phí cho đơn từ 150.000đ", icon: "fa-house-chimney" },
+};
+
+/* Điểm nhận hàng trong form đặt món (zone: khu vực tính phí ở trên) */
 const PICKUP_POINTS = [
-  "Cổng chính ULIS (Phạm Văn Đồng)",
-  "Ký túc xá ULIS",
-  "Sảnh nhà A1",
-  "Thư viện trường",
-];
-const TIME_SLOTS = [
-  "06:45 – 07:00 (trước tiết 1)",
-  "09:25 – 09:40 (giải lao sáng)",
-  "11:30 – 11:50 (nghỉ trưa)",
-  "12:15 – 12:30 (nghỉ trưa muộn)",
-  "15:20 – 15:35 (giải lao chiều)",
-  "17:30 – 17:50 (bữa tối)",
+  { name: "Cổng chính ULIS", zone: "cong" },
+  { name: "Tòa A1 – A2", zone: "noikhu" },
+  { name: "Tòa B1 – B2", zone: "noikhu" },
+  { name: "Tòa C", zone: "noikhu" },
+  { name: "Khoa Pháp", zone: "noikhu" },
+  { name: "KTX Ngoại ngữ", zone: "ktx" },
+  { name: "Địa chỉ khác (dưới 2 km)", zone: "lancan" },
 ];
 
-/* ---------- MÃ GIẢM GIÁ (demo) ---------- */
+/* Khung giờ giao (bám sát lịch ca học tại ULIS) */
+const TIME_SLOTS = [
+  { meal: "Bữa sáng", short: "Sáng", time: "06h45 – 07h30", note: "Kịp giờ vào Ca 1 (07h00)", icon: "fa-mug-hot" },
+  { meal: "Bữa trưa", short: "Trưa", time: "11h00 – 12h30", note: "Sau Ca 2 / học thông ca", icon: "fa-sun" },
+  { meal: "Bữa phụ / Ăn vặt", short: "Chiều", time: "15h00 – 17h00", note: "Giờ nghỉ giữa Ca 3 và Ca 4", icon: "fa-apple-whole" },
+  { meal: "Bữa tối", short: "Tối", time: "17h30 – 19h00", note: "Ưu tiên giao KTX và khu trọ gần trường", icon: "fa-moon" },
+];
+
+/* Tùy chỉnh khẩu vị (ô tích chọn) */
+const TASTE_OPTIONS = ["Ít gia vị", "Không cay", "Không hành/rau mùi", "Để sốt riêng"];
+
+/* ---------- THANH TOÁN ---------- */
+const PAYMENTS = [
+  { value: "VietQR", icon: "fa-qrcode", title: "Chuyển khoản VietQR", tag: "Khuyên dùng",
+    text: "Quét mã QR hiện ngay sau khi đặt, xác nhận tức thì." },
+  { value: "Tiền mặt", icon: "fa-money-bill-wave", title: "Tiền mặt khi nhận hàng", tag: "",
+    text: "Trả trực tiếp cho shipper khi nhận món." },
+];
+
+/* Dụng cụ ăn (chọn trong giỏ hàng) */
+const CUTLERY_OPTIONS = ["Có, lấy đũa/thìa", "Không cần (bảo vệ môi trường)"];
+
+/* ---------- MÃ GIẢM GIÁ & ƯU ĐÃI ----------
+   type: "percent" (giảm %) | "freeship" | "perbox" (giảm mỗi hộp + freeship) | "gift" (tặng món) – muốn thêm mã thì copy khối dưới */
 const COUPONS = {
-  ULIS10: { type: "percent", value: 10, label: "Giảm 10% cho đơn đầu tiên" },
-  HEALTHY5: { type: "fixed", value: 5000, label: "Giảm 5.000đ" },
+  ULISNEW20: {
+    type: "percent", value: 20, cap: 15000, minOrder: 35000,
+    who: "Sinh viên đặt đơn đầu tiên", perk: "Giảm 20% (tối đa 15.000đ)",
+    cond: "Áp dụng cho đơn từ 35.000đ; xác thực bằng email @vnu.edu.vn hoặc thẻ sinh viên",
+  },
 };
