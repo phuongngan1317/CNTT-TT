@@ -1,5 +1,5 @@
 /* =========================================================
-   ULIS HEALTHY BITES – DỮ LIỆU CỦA WEB
+   ULIS HEALTHY BITES: DỮ LIỆU CỦA WEB
    ---------------------------------------------------------
    👉 Nhóm chỉ cần sửa file NÀY để đổi thực đơn, giá, calo,
       đối tác, combo, đánh giá, phí ship, mã giảm giá...
@@ -19,7 +19,7 @@ const PARTNERS = [
     tagline: "Chuyên Bữa Sáng & Món Sợi Eat-Clean",
     logo: "images/doi-tac/doi-tac-1.jpg",
     color: "#2f6b1f",
-    info: "Khu vực: Xuân Đỉnh, Hà Nội (giao nhanh 15–20 phút tới khu vực Cầu Giấy)",
+    info: "Khu vực: Xuân Đỉnh, Hà Nội (giao nhanh 15-20 phút tới khu vực Cầu Giấy)",
     infoIcon: "fa-location-dot",
     intro: "Chuyên gia bữa sáng dinh dưỡng và các dòng bún, mì sợi ít calo giúp sinh viên nạp năng lượng nhanh gọn, nhẹ bụng trước giờ lên lớp.",
     commitments: [
@@ -37,10 +37,10 @@ const PARTNERS = [
     color: "#76a828",
     info: "Tiêu chuẩn: Bếp trung tâm chuyên dụng, vận hành khép kín một chiều",
     infoIcon: "fa-shield-halved",
-    intro: "Đơn vị chuyên sâu về cơm gạo lứt và khẩu phần giàu đạm, mang đến bữa trưa – tối ngon miệng, chuẩn khoa học như cơm nhà nấu.",
+    intro: "Đơn vị chuyên sâu về cơm gạo lứt và khẩu phần giàu đạm, mang đến bữa trưa, tối ngon miệng, chuẩn khoa học như cơm nhà nấu.",
     commitments: [
       { title: "Bếp khép kín chuẩn VSATTP", text: "Tách biệt hoàn toàn khu sơ chế sống và khu nấu chín; thực phẩm tươi nhập mới mỗi ngày, không dùng đồ đông lạnh lưu kho." },
-      { title: "Chuẩn xác từng Macro", text: "Cân định lượng điện tử từng phần tinh bột – đạm – rau, chế biến ít dầu ô liu và gia vị giảm muối." },
+      { title: "Chuẩn xác từng Macro", text: "Cân định lượng điện tử từng phần tinh bột, đạm và rau, chế biến ít dầu ô liu và gia vị giảm muối." },
     ],
     role: "Toàn bộ thực đơn cơm chính",
   },
@@ -56,7 +56,7 @@ const PARTNERS = [
     intro: "Cung cấp vitamin, chất xơ và lợi khuẩn tự nhiên từ trái cây tươi theo mùa cùng sữa chua yến mạch giúp duy trì sự tỉnh táo suốt ngày dài.",
     commitments: [
       { title: "Cam kết 3 Không", text: "Không đường tinh luyện, không pha loãng nước, không chất bảo quản." },
-      { title: "Công nghệ ép chậm & ủ lạnh", text: "Giữ trọn enzyme tự nhiên từ cam, cà rốt; trái cây gọt cắt trong phòng lạnh và bảo quản chuẩn 2–4°C." },
+      { title: "Công nghệ ép chậm & ủ lạnh", text: "Giữ trọn enzyme tự nhiên từ cam, cà rốt; trái cây gọt cắt trong phòng lạnh và bảo quản chuẩn 2-4°C." },
     ],
     role: "Nhóm trái cây, sữa chua & nước ép",
   },
@@ -222,34 +222,32 @@ const COMBOS = [
   },
 ];
 
-/* ---------- ĐÁNH GIÁ ----------
-   ⚠️ Đây là đánh giá MINH HỌA (sample: true). Sau buổi ăn thử,
-   thay bằng phản hồi thật của khách (có sự đồng ý của họ) và
-   đổi sample: false. Muốn có ảnh: thêm photo: "images/danh-gia/ten-file.jpg" */
+/* ---------- ĐÁNH GIÁ: NHỮNG NGƯỜI THỬ ĐẦU TIÊN ----------
+   photo: ảnh trong images/danh-gia/ (ảnh dọc, tỉ lệ 4:5)            */
 const REVIEWS = [
   {
-    name: "Trần Minh Anh", info: "QH2025.E5 – Khoa Tiếng Anh", stars: 5,
+    name: "Trần Minh Anh", photo: "images/danh-gia/minh-anh.jpg", info: "QH2025.E5, Khoa Tiếng Anh", stars: 5,
     dish: "Cơm gạo lứt ức gà áp chảo và rau củ (39.000đ)",
     text: "Hôm nào học thông 2 ca ở nhà A2 mình đều đặt trước lúc 9h30, tan lớp xuống sảnh lấy cơm vẫn ấm nóng. Ức gà mềm không bị khô, ghi rõ 450 kcal nên ăn giữ dáng rất yên tâm.",
-    sample: true,
+    first: true,
   },
   {
-    name: "Lê Hoàng Nam", info: "QH2024.C2 – Khoa Tiếng Trung", stars: 5,
+    name: "Lê Hoàng Nam", photo: "images/danh-gia/hoang-nam.jpg", info: "QH2024.C2, Khoa Tiếng Trung", stars: 5,
     dish: "Combo Giàu đạm (119.000đ/ngày)",
     text: "Mình tập gym nên ngại ăn cơm quán ngoài cổng vì nhiều dầu mỡ. Đặt Combo Giàu đạm tính ra kinh tế hơn mua lẻ ở quán eat-clean mà đủ cả 3 bữa sáng - trưa - phụ.",
-    sample: true,
+    first: true,
   },
   {
-    name: "Phạm Khánh Linh", info: "QH2025.J1 – Khoa Tiếng Nhật", stars: 4,
+    name: "Phạm Khánh Linh", photo: "images/danh-gia/khanh-linh.jpg", info: "QH2025.J1, Khoa Tiếng Nhật", stars: 4,
     dish: "Bánh mì nguyên cám kẹp trứng và rau xanh (30.000đ)",
     text: "Sáng vội vào ca 1 không kịp nấu, lấy hộp ngay cổng trường lúc 6h50 rất tiện. Mình note để sốt mè rang riêng và bếp làm đúng yêu cầu, chỉ mong nhóm sớm thêm nhiều vị sốt hơn.",
-    sample: true,
+    first: true,
   },
   {
-    name: "Nguyễn Thu Hà", info: "QH2023.K4 – Khoa Tiếng Hàn", stars: 5,
+    name: "Nguyễn Thu Hà", photo: "images/danh-gia/thu-ha.jpg", info: "QH2023.K4, Khoa Tiếng Hàn", stars: 5,
     dish: "Combo Tuần 5 bữa trưa (225.000đ)",
     text: "Ở KTX không nấu ăn được nên mình đặt luôn gói 5 bữa trưa cho đỡ phải nghĩ hôm nay ăn gì. Thứ 4 có cơm cá hồi áp chảo rất xứng đáng, chia trung bình chỉ 45.000đ/bữa.",
-    sample: true,
+    first: true,
   },
 ];
 
@@ -269,8 +267,8 @@ const SHIP_ZONES = {
 /* Điểm nhận hàng trong form đặt món (zone: khu vực tính phí ở trên) */
 const PICKUP_POINTS = [
   { name: "Cổng chính ULIS", zone: "cong" },
-  { name: "Tòa A1 – A2", zone: "noikhu" },
-  { name: "Tòa B1 – B2", zone: "noikhu" },
+  { name: "Tòa A1, A2", zone: "noikhu" },
+  { name: "Tòa B1, B2", zone: "noikhu" },
   { name: "Tòa C", zone: "noikhu" },
   { name: "Khoa Pháp", zone: "noikhu" },
   { name: "KTX Ngoại ngữ", zone: "ktx" },
@@ -279,10 +277,10 @@ const PICKUP_POINTS = [
 
 /* Khung giờ giao (bám sát lịch ca học tại ULIS) */
 const TIME_SLOTS = [
-  { meal: "Bữa sáng", short: "Sáng", time: "06h45 – 07h30", note: "Kịp giờ vào Ca 1 (07h00)", icon: "fa-mug-hot" },
-  { meal: "Bữa trưa", short: "Trưa", time: "11h00 – 12h30", note: "Sau Ca 2 / học thông ca", icon: "fa-sun" },
-  { meal: "Bữa phụ / Ăn vặt", short: "Chiều", time: "15h00 – 17h00", note: "Giờ nghỉ giữa Ca 3 và Ca 4", icon: "fa-apple-whole" },
-  { meal: "Bữa tối", short: "Tối", time: "17h30 – 19h00", note: "Ưu tiên giao KTX và khu trọ gần trường", icon: "fa-moon" },
+  { meal: "Bữa sáng", short: "Sáng", time: "06h45-07h30", note: "Kịp giờ vào Ca 1 (07h00)", icon: "fa-mug-hot" },
+  { meal: "Bữa trưa", short: "Trưa", time: "11h00-12h30", note: "Sau Ca 2 / học thông ca", icon: "fa-sun" },
+  { meal: "Bữa phụ / Ăn vặt", short: "Chiều", time: "15h00-17h00", note: "Giờ nghỉ giữa Ca 3 và Ca 4", icon: "fa-apple-whole" },
+  { meal: "Bữa tối", short: "Tối", time: "17h30-19h00", note: "Ưu tiên giao KTX và khu trọ gần trường", icon: "fa-moon" },
 ];
 
 /* Tùy chỉnh khẩu vị (ô tích chọn) */
@@ -300,7 +298,7 @@ const PAYMENTS = [
 const CUTLERY_OPTIONS = ["Có, lấy đũa/thìa", "Không cần (bảo vệ môi trường)"];
 
 /* ---------- MÃ GIẢM GIÁ & ƯU ĐÃI ----------
-   type: "percent" (giảm %) | "freeship" | "perbox" (giảm mỗi hộp + freeship) | "gift" (tặng món) – muốn thêm mã thì copy khối dưới */
+   type: "percent" (giảm %) | "freeship" | "perbox" (giảm mỗi hộp + freeship) | "gift" (tặng món). Muốn thêm mã thì copy khối dưới */
 const COUPONS = {
   ULISNEW20: {
     type: "percent", value: 20, cap: 15000, minOrder: 35000,
@@ -308,3 +306,59 @@ const COUPONS = {
     cond: "Áp dụng cho đơn từ 35.000đ; xác thực bằng email @vnu.edu.vn hoặc thẻ sinh viên",
   },
 };
+
+
+/* ---------- CẨM NANG DINH DƯỠNG ----------
+   short: câu tóm tắt trên thẻ • text: nội dung đầy đủ khi bấm vào     */
+const TIPS = [
+  { img: "images/meo/can-bang.jpg", title: "Nguyên tắc đĩa ăn cân bằng", short: "Chia khẩu phần theo tỉ lệ rau, đạm và tinh bột.",
+    text: "Một bữa ăn cân đối gồm khoảng một nửa là rau củ, một phần tư là chất đạm (thịt, cá, trứng, đậu) và một phần tư là tinh bột, ưu tiên ngũ cốc nguyên hạt như gạo lứt. Cách chia này giúp kiểm soát năng lượng nạp vào mà không cần cân đo phức tạp." },
+  { img: "images/meo/bua-sang.jpg", title: "Duy trì bữa sáng", short: "Nạp năng lượng trước các giờ học buổi sáng.",
+    text: "Bữa sáng cung cấp năng lượng cho các tiết học buổi sáng và giúp duy trì khả năng tập trung. Với lịch học Ca 1, sinh viên có thể lựa chọn các món gọn nhẹ, dễ mang theo như bánh mì nguyên cám, sữa chua hoặc yến mạch." },
+  { img: "images/meo/uong-nuoc.jpg", title: "Bổ sung đủ nước", short: "Uống đều đặn trong ngày, không đợi đến khi khát.",
+    text: "Nên uống nước đều đặn trong ngày thay vì chờ đến khi cảm thấy khát. Mang theo bình nước cá nhân và uống vài ngụm sau mỗi tiết học là cách đơn giản để hình thành thói quen này." },
+  { img: "images/meo/it-duong.jpg", title: "Hạn chế đường bổ sung", short: "Lưu ý lượng đường trong đồ uống đóng sẵn.",
+    text: "Tổ chức Y tế Thế giới (WHO) khuyến nghị lượng đường tự do nên dưới 10% tổng năng lượng mỗi ngày. Các loại đồ uống như trà sữa thường chứa lượng đường đáng kể, vì vậy nên chọn mức đường thấp hoặc thay bằng nước ép không thêm đường." },
+  { img: "images/meo/dung-gio.jpg", title: "Ăn đúng giờ", short: "Giữ giờ ăn ổn định kể cả khi lịch học dày.",
+    text: "Duy trì giờ ăn ổn định giúp hạn chế việc ăn bù quá nhiều vào cuối ngày, nguyên nhân gây mệt mỏi và buồn ngủ trong giờ học. Đặt món trước theo khung giờ nghỉ giữa ca là cách hiệu quả để đảm bảo bữa ăn đúng giờ." },
+  { img: "images/meo/bua-phu.jpg", title: "Lựa chọn bữa phụ lành mạnh", short: "Ưu tiên trái cây, sữa chua thay cho đồ ăn vặt.",
+    text: "Khi đói giữa các ca học, trái cây tươi, sữa chua hoặc yến mạch là lựa chọn phù hợp hơn đồ ăn vặt chế biến sẵn. Các món này giàu chất xơ và chất đạm, giúp no lâu và không gây cảm giác nặng bụng." },
+];
+
+/* ---------- NỘI DUNG XEM THÊM (mở khi bấm "Đọc thêm") ---------- */
+const INFO_PAGES = {
+  maslow: {
+    title: "Tháp Maslow và bữa ăn của sinh viên",
+    html: `<p>Theo tháp nhu cầu Maslow, ăn uống thuộc nhóm nhu cầu sinh lý, là nền tảng cho mọi hoạt động khác. Tuy nhiên với nhiều sinh viên, đặc biệt là sinh viên xa nhà, bữa ăn thường bị đẩy xuống cuối danh sách ưu tiên sau việc học, hoạt động ngoại khóa và làm thêm.</p>
+           <p>Khảo sát của nhóm HEMEA với 102 sinh viên ULIS cho thấy 58,8% không có thời gian tự chuẩn bị bữa ăn, 45,1% có giờ ăn thất thường và 36,3% gặp khó khăn về tài chính, trong khi hơn một nửa mong muốn được ăn uống lành mạnh hơn.</p>
+           <p>ULIS Healthy Bites ra đời để giải quyết đúng những vấn đề đó: món ăn lành mạnh, giá phù hợp, giao đúng giờ ca học.</p>`,
+  },
+  "quy-trinh": {
+    title: "Quy trình và tiêu chí chọn đối tác",
+    html: `<h4>Quy trình 5 bước</h4>
+           <ol class="info-steps">
+             <li><b>Khảo sát:</b> tìm 5-7 bếp healthy quanh trường.</li>
+             <li><b>Ăn thử:</b> cả nhóm chấm điểm món mẫu.</li>
+             <li><b>Thẩm định an toàn thực phẩm:</b> kiểm tra giấy phép và bếp.</li>
+             <li><b>Ký hợp đồng:</b> cam kết giá, chất lượng, calo.</li>
+             <li><b>Kiểm tra định kỳ:</b> dựa trên phản hồi của khách.</li>
+           </ol>
+           <h4>Tiêu chí chọn đối tác</h4>
+           <ul class="info-checks">
+             <li>Có giấy chứng nhận an toàn thực phẩm</li>
+             <li>Nguyên liệu tươi, rõ nguồn gốc, theo mùa</li>
+             <li>Công khai thành phần và calo từng món</li>
+             <li>Giá phù hợp ngân sách sinh viên</li>
+             <li>Bao bì thân thiện môi trường</li>
+             <li>Giao đúng khung giờ đã hẹn</li>
+           </ul>`,
+  },
+};
+
+/* ---------- HÒM GACHA: các mức ngân sách trên vòng quay ---------- */
+const GACHA_BUDGETS = [
+  { label: "Dưới 30k", min: 0, max: 29999, color: "#ffd6e0" },
+  { label: "30k-40k", min: 30000, max: 40000, color: "#d6f0c2" },
+  { label: "Trên 40k", min: 40001, max: 999999, color: "#ffe8b0" },
+  { label: "Bất ngờ", min: 0, max: 999999, color: "#d4ecff" },
+];

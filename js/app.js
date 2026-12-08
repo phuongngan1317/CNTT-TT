@@ -1,5 +1,5 @@
 /* =========================================================
-   ULIS HEALTHY BITES – XỬ LÝ TƯƠNG TÁC
+   ULIS HEALTHY BITES: XỬ LÝ TƯƠNG TÁC
    (thực đơn, bộ lọc, giỏ hàng, đặt món demo, đánh giá)
    Dữ liệu nằm ở js/data.js
    ========================================================= */
@@ -18,7 +18,7 @@
   const dishById = (id) => MENU.find((m) => m.id === id);
   const partnerById = (id) => PARTNERS.find((p) => p.id === id);
 
-  const MEAL_NAME = { sang: "Bữa sáng", chinh: "Trưa / Tối", phu: "Bữa phụ" };
+  const MEAL_NAME = { sang: "Bữa sáng", chinh: "Trưa, tối", phu: "Bữa phụ" };
   const LABEL_CLASS = { "Bán chạy": "ban-chay", "Mới": "moi", "Thuần thực vật": "chay", "Cao cấp": "cao-cap" };
   const descOf = (d) => d.ingredients.join(", ") + ".";
   const num = (n) => String(n).replace(".", ",");
@@ -74,7 +74,7 @@
     const left = ((a - PMIN) / (PMAX - PMIN)) * 100, right = ((b - PMIN) / (PMAX - PMIN)) * 100;
     $("#rangeFill").style.left = left + "%";
     $("#rangeFill").style.width = right - left + "%";
-    $("#priceText").textContent = `${money(a)} – ${money(b)}`;
+    $("#priceText").textContent = `${money(a)} đến ${money(b)}`;
     $$(".price-presets button").forEach((btn) => {
       const [x, y] = btn.dataset.range.split(",").map(Number);
       btn.classList.toggle("on", x === a && y === b);
@@ -115,18 +115,15 @@
       const partner = partnerById(d.partner);
       const badges = d.label ? `<span class="badge ${LABEL_CLASS[d.label] || ""}">${esc(d.label)}</span>` : "";
       return `
-      <article class="dish" style="animation-delay:${i * 40}ms">
+      <article class="dish">
         <div class="dish-img" data-detail="${d.id}">
           ${dishImage(d)}
           <div class="badges">${badges}</div>
           <span class="kcal-pill"><i class="fa-solid fa-fire-flame-curved"></i> ${d.kcal} kcal</span>
         </div>
         <div class="dish-info">
-          <div class="dish-meta"><span class="tier ${tier.cls}">${tier.name}</span><span>${partner ? esc(partner.short) : ""}</span></div>
-          <h3 data-detail="${d.id}"><span class="no">${String(d.no).padStart(2, "0")}.</span> ${esc(d.name)}</h3>
-          <div class="macros">
-            <span><b>${num(d.protein)}g</b>Đạm</span><span><b>${num(d.carb)}g</b>Tinh bột</span><span><b>${num(d.fat)}g</b>Béo</span><span><b>${num(d.fiber)}g</b>Xơ</span>
-          </div>
+          <div class="dish-meta"><span>${MEAL_NAME[d.meal]}</span><span class="tier ${tier.cls}">${tier.name}</span></div>
+          <h3 data-detail="${d.id}">${esc(d.name)}</h3>
           <div class="dish-foot">
             <span class="price">${money(d.price)}</span>
             <button class="add-btn" data-quick-add="${d.id}" aria-label="Thêm ${esc(d.name)} vào giỏ"><i class="fa-solid fa-plus"></i></button>
@@ -158,6 +155,11 @@
       b.classList.toggle("on"); renderMenu();
     });
     $("#resetFilters").addEventListener("click", resetFilters);
+    $("#filterToggle").addEventListener("click", () => {
+      const more = $("#filterMore"); more.hidden = !more.hidden;
+      $("#filterToggle").setAttribute("aria-expanded", String(!more.hidden));
+      $("#filterToggle").classList.toggle("on", !more.hidden);
+    });
   }
 
   function resetFilters() {
@@ -187,7 +189,7 @@
       (d.label ? `<span class="badge ${LABEL_CLASS[d.label] || ""}">${esc(d.label)}</span>` : "");
     $("#dishName").textContent = d.name;
     $("#dishDesc").textContent = `Món số ${String(d.no).padStart(2, "0")} · ${MEAL_NAME[d.meal]} · ~${d.kcal} kcal`;
-    $("#dishPartner").innerHTML = p ? `<i class="fa-solid fa-store"></i><span>Nấu bởi <b>${esc(p.name)}</b> – ${esc(p.tagline)}</span>` : "";
+    $("#dishPartner").innerHTML = p ? `<i class="fa-solid fa-store"></i><span>Nấu bởi <b>${esc(p.name)}</b>, ${esc(p.tagline.toLowerCase())}</span>` : "";
     $("#dishIngredients").innerHTML = d.ingredients.map((x) => `<button type="button" title="Bấm để bỏ / thêm lại">${esc(x)}</button>`).join("");
     const pct = (v, max) => Math.min(100, Math.round((v / max) * 100));
     $("#dishNutri").innerHTML = `
@@ -251,7 +253,7 @@
 
   /* Hiệu ứng chấm bay vào giỏ */
   function flyFrom(el) {
-    const target = $(".fab-cart.visible") || $(window.innerWidth > 900 ? ".sidebar-cart" : ".cart-icon");
+    const target = $("#barSum");
     if (!target) return;
     const a = el.getBoundingClientRect(), b = target.getBoundingClientRect();
     const dot = document.createElement("div");
@@ -395,13 +397,13 @@
     $("#grandTotal").textContent = money(t.grand);
 
     const z = t.zone;
-    $("#shipHint").innerHTML = `<i class="fa-solid fa-truck"></i> ${esc(z.name)}: ${z.fee ? money(z.fee) + "/đơn – " : ""}${esc(z.rule)}`;
+    $("#shipHint").innerHTML = `<i class="fa-solid fa-truck"></i> ${esc(z.name)}: ${z.fee ? money(z.fee) + "/đơn. " : ""}${esc(z.rule)}`;
     if (couponCode && t.couponState) {
       $("#couponMsg").textContent = t.couponState.msg;
       $("#couponMsg").className = "coupon-msg " + (t.couponState.ok ? "ok" : "err");
     }
     const short = MIN_ORDER - t.sub;
-    $("#minMsg").textContent = cart.length && short > 0 ? `Đơn tối thiểu ${money(MIN_ORDER)} – thêm ${money(short)} nữa để đặt được nhé.` : "";
+    $("#minMsg").textContent = cart.length && short > 0 ? `Đơn tối thiểu ${money(MIN_ORDER)}, bạn thêm ${money(short)} nữa là đặt được nhé.` : "";
     $("#barTotal").textContent = money(t.grand);
     $("#orderBar").classList.toggle("has-items", t.count > 0);
   }
@@ -457,10 +459,10 @@
       e.preventDefault();
       const f = e.target;
       const t = totals();
-      if (t.sub < MIN_ORDER) return toast(`<i class="fa-solid fa-circle-info"></i> Đơn tối thiểu ${money(MIN_ORDER)} – bạn thêm một món nữa nhé!`);
+      if (t.sub < MIN_ORDER) return toast(`<i class="fa-solid fa-circle-info"></i> Đơn tối thiểu ${money(MIN_ORDER)}, bạn thêm một món nữa nhé!`);
       const slot = $("#slotList button.on") || $("#slotList button");
       const taste = $$('#orderTaste input:checked').map((x) => x.value).join(", ");
-      placeOrder({ name: f.name.value.trim() || "Khách ULIS", phone: f.phone.value.trim() || "—", day: f.day.value, point: f.point.value,
+      placeOrder({ name: f.name.value.trim() || "Khách ULIS", phone: f.phone.value.trim() || "chưa nhập", day: f.day.value, point: f.point.value,
         room: f.room.value.trim(), slot: slot.dataset.slot, taste, cutlery: f.cutlery.value, pay: f.pay.value, note: f.note.value.trim() });
       f.reset(); $$("#slotList button").forEach((x) => x.classList.remove("on"));
     });
@@ -477,7 +479,7 @@
       <div><span>Người nhận</span><b>${esc(info.name)} · ${esc(info.phone)}</b></div>
       <div><span>Nhận lúc</span><b>${esc(info.slot)}</b></div>
       <div><span>Ngày</span><b>${esc(info.day)}</b></div>
-      <div><span>Tại</span><b>${esc(info.point)}${info.room ? " – " + esc(info.room) : ""}</b></div>
+      <div><span>Tại</span><b>${esc(info.point)}${info.room ? ", " + esc(info.room) : ""}</b></div>
       ${info.taste ? `<div><span>Khẩu vị</span><b>${esc(info.taste)}</b></div>` : ""}
       <div><span>Dụng cụ ăn</span><b>${esc(info.cutlery)}</b></div>
       ${info.note ? `<div><span>Ghi chú</span><b>${esc(info.note)}</b></div>` : ""}
@@ -523,22 +525,50 @@
      ========================================================= */
   function renderCombos() {
     $("#comboGrid").innerHTML = COMBOS.map((c) => {
-      const dishes = comboDishes(c);
-      const retail = dishes.reduce((s, d) => s + d.price, 0);
-      const kcal = dishes.reduce((s, d) => s + d.kcal, 0);
+      const kcal = comboDishes(c).reduce((s, d) => s + d.kcal, 0);
       return `<article class="combo reveal">
-        <div class="combo-media">${comboThumb(c)}${c.labels[0] ? `<span class="ribbon">${esc(c.labels[0])}</span>` : ""}</div>
+        <div class="combo-media" data-combo-info="${c.id}">${comboThumb(c)}${c.labels[0] ? `<span class="ribbon">${esc(c.labels[0])}</span>` : ""}</div>
         <span class="combo-sub">${esc(c.sub)}</span>
-        <h3>${esc(c.name)}</h3>
-        <div class="combo-labels">${c.labels.map((l) => `<span>${esc(l)}</span>`).join("")}</div>
-        <p>${esc(c.desc)}</p>
-        <ul>${c.items.map((it) => { const d = dishById(it.id); return d ? `<li data-detail="${d.id}"><span><b>${esc(it.role)}:</b> ${esc(d.name)}</span><small>${d.kcal} kcal</small></li>` : ""; }).join("")}</ul>
-        <div class="combo-price"><b>${money(c.price)}</b><em>${esc(c.unit || "")}</em>${retail > c.price ? `<s>${money(retail)}</s>` : ""}<span>${c.note ? esc(c.note) + " · " : ""}${kcal} kcal</span></div>
-        <button class="btn btn-primary btn-block" data-combo="${c.id}"><i class="fa-solid fa-cart-plus"></i> Thêm combo</button>
+        <h3 data-combo-info="${c.id}">${esc(c.name)}</h3>
+        <p class="combo-short">${c.items.length} hộp · ${kcal} kcal</p>
+        <div class="combo-price"><b>${money(c.price)}</b><em>${esc(c.unit || "")}</em></div>
+        <div class="combo-btns">
+          <button class="btn btn-ghost" data-combo-info="${c.id}">Xem chi tiết</button>
+          <button class="btn btn-primary" data-combo="${c.id}"><i class="fa-solid fa-cart-plus"></i> Thêm</button>
+        </div>
       </article>`;
     }).join("");
     $("#comboGrid").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-combo]"); if (b) { addCombo(b.dataset.combo); flyFrom(b); }
+      const b = e.target.closest("[data-combo]"); if (b) { addCombo(b.dataset.combo); flyFrom(b); return; }
+      const i = e.target.closest("[data-combo-info]"); if (i) openComboInfo(i.dataset.comboInfo);
+    });
+  }
+  function openComboInfo(id) {
+    const c = comboById(id); const dishes = comboDishes(c);
+    const kcal = dishes.reduce((s, d) => s + d.kcal, 0);
+    showInfo(`
+      <div class="info-media">${comboThumb(c)}</div>
+      <span class="combo-sub">${esc(c.sub)}</span>
+      <h3>${esc(c.name)}</h3>
+      <div class="combo-labels">${c.labels.map((l) => `<span>${esc(l)}</span>`).join("")}</div>
+      <p>${esc(c.desc)}</p>
+      <ul class="combo-items">${c.items.map((it) => { const d = dishById(it.id); return d ? `<li data-detail="${d.id}"><span><b>${esc(it.role)}:</b> ${esc(d.name)}</span><small>${d.kcal} kcal</small></li>` : ""; }).join("")}</ul>
+      <div class="info-foot"><div class="combo-price"><b>${money(c.price)}</b><em>${esc(c.unit || "")}</em><span>${c.note ? esc(c.note) + " · " : ""}${kcal} kcal</span></div>
+      <button class="btn btn-primary btn-lg" data-info-combo="${c.id}"><i class="fa-solid fa-cart-plus"></i> Thêm combo</button></div>`);
+  }
+
+  /* Cửa sổ xem chi tiết dùng chung */
+  function showInfo(html) { $("#infoBody").innerHTML = html; openModal("infoModal"); $("#infoModal .modal-box").scrollTop = 0; }
+  function bindInfo() {
+    $("#infoBody").addEventListener("click", (e) => {
+      const d = e.target.closest("[data-detail]"); if (d) { closeModal($("#infoModal")); openDish(d.dataset.detail); return; }
+      const c = e.target.closest("[data-info-combo]"); if (c) { addCombo(c.dataset.infoCombo); flyFrom(c); closeModal($("#infoModal")); return; }
+      const p = e.target.closest("[data-partner]"); if (p) { closeModal($("#infoModal")); showPartnerDishes(p.dataset.partner); }
+    });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-open-info]"); if (!b) return;
+      const page = INFO_PAGES[b.dataset.openInfo]; if (!page) return;
+      showInfo(`<h3>${esc(page.title)}</h3><div class="info-text">${page.html}</div>`);
     });
   }
 
@@ -546,32 +576,39 @@
      5. ĐỐI TÁC BẾP
      ========================================================= */
   function renderPartners() {
-    $("#partnerGrid").innerHTML = PARTNERS.map((p, idx) => {
-      const count = MENU.filter((m) => m.partner === p.id).length;
-      return `<article class="partner reveal">
-        <div class="partner-top">
-          <div class="partner-logo" style="background:${p.color}">
-            <img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}" onerror="this.remove()" />${esc(p.short.charAt(0))}
-          </div>
-          <div><span class="partner-no">Đối tác ${idx + 1}</span><h3>${esc(p.name)}</h3><span class="partner-tagline">${esc(p.tagline)}</span></div>
-        </div>
+    $("#partnerGrid").innerHTML = PARTNERS.map((p, idx) => `
+      <article class="partner reveal" data-partner-info="${p.id}">
+        <div class="partner-logo"><img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}" /></div>
+        <span class="partner-no">Đối tác ${idx + 1}</span>
+        <h3>${esc(p.name)}</h3>
+        <span class="partner-tagline">${esc(p.tagline)}</span>
         <span class="signed"><i class="fa-solid fa-file-signature"></i> Đã ký hợp đồng</span>
-        <p><i class="fa-solid ${esc(p.infoIcon)}"></i> ${esc(p.info)}</p>
-        <p class="intro">${esc(p.intro)}</p>
-        <div class="commit"><b>Cam kết chất lượng</b>
-          ${p.commitments.map((c) => `<div><i class="fa-solid fa-circle-check"></i><span><b>${esc(c.title)}:</b> ${esc(c.text)}</span></div>`).join("")}
-        </div>
-        <p><i class="fa-solid fa-utensils"></i> Phụ trách: <b>${esc(p.role)}</b> (${count} món)</p>
-        <button class="btn btn-ghost btn-block" data-partner="${p.id}">Xem món của bếp này <i class="fa-solid fa-arrow-right"></i></button>
-      </article>`;
-    }).join("");
+        <button class="btn btn-ghost btn-block">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></button>
+      </article>`).join("");
     $("#partnerGrid").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-partner]"); if (!b) return;
-      resetFilters();
-      filter.partner = b.dataset.partner; $("#partnerFilter").value = filter.partner;
-      renderMenu();
-      goTo("#thuc-don");
+      const card = e.target.closest("[data-partner-info]"); if (card) openPartnerInfo(card.dataset.partnerInfo);
     });
+  }
+  function openPartnerInfo(id) {
+    const p = partnerById(id);
+    const dishes = MENU.filter((m) => m.partner === p.id);
+    showInfo(`
+      <div class="partner-head"><img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}" /><div><h3>${esc(p.name)}</h3><span class="partner-tagline">${esc(p.tagline)}</span></div></div>
+      <p class="info-line"><i class="fa-solid ${esc(p.infoIcon)}"></i> ${esc(p.info)}</p>
+      <p>${esc(p.intro)}</p>
+      <div class="commit"><b>Cam kết chất lượng</b>
+        ${p.commitments.map((c) => `<div><i class="fa-solid fa-circle-check"></i><span><b>${esc(c.title)}:</b> ${esc(c.text)}</span></div>`).join("")}
+      </div>
+      <h4>Phụ trách: ${esc(p.role)} (${dishes.length} món)</h4>
+      <div class="mini-dishes">${dishes.map((d) => `<button data-detail="${d.id}">${dishImage(d)}<span>${esc(d.name)}</span></button>`).join("")}</div>
+      <button class="btn btn-primary btn-block" data-partner="${p.id}">Xem các món này trong thực đơn <i class="fa-solid fa-arrow-right"></i></button>`);
+  }
+  function showPartnerDishes(id) {
+    resetFilters();
+    filter.partner = id; $("#partnerFilter").value = id;
+    $("#filterMore").hidden = false; $("#filterToggle").classList.add("on");
+    renderMenu();
+    goTo("#thuc-don");
   }
 
   /* =========================================================
@@ -592,16 +629,17 @@
     $("#reviewTotal").textContent = `${all.length} đánh giá`;
     const colors = ["#8cc63f", "#f2a65a", "#6aa8a0", "#d9706b", "#3f6f2a"];
     $("#reviewGrid").innerHTML = all.map((r, i) => `
-      <article class="review">
-        <div class="review-head">
-          <div class="avatar" style="background:${colors[i % colors.length]}">${r.photo ? `<img src="${esc(r.photo)}" alt="" onerror="this.remove()" />` : ""}${esc(r.name.trim().split(/\s+/).pop().charAt(0).toUpperCase())}</div>
-          <div><b>${esc(r.name)}${r.sample ? '<span class="tag-sample">Minh họa</span>' : ""}${r.mine ? '<span class="tag-mine">Của bạn</span>' : ""}</b>
+      <article class="review${r.photo ? " has-photo" : ""}">
+        ${r.photo ? `<div class="review-photo"><img src="${esc(r.photo)}" alt="${esc(r.name)}" loading="lazy" /></div>` : `<div class="avatar" style="background:${colors[i % colors.length]}">${esc(r.name.trim().split(/\s+/).pop().charAt(0).toUpperCase())}</div>`}
+        <div class="review-body">
+          <div class="stars">${starsHTML(r.stars)}</div>
+          <p class="review-text">“${esc(r.text)}”</p>
+          <b class="review-name">${esc(r.name)}${r.mine ? '<span class="tag-mine">Của bạn</span>' : ""}</b>
           ${r.info ? `<small class="review-info">${esc(r.info)}</small>` : ""}
-          <div class="stars">${starsHTML(r.stars)} <small>${r.stars}/5</small></div></div>
+          <span class="dish-name">🍽 ${esc(r.dish)}</span>
         </div>
-        <p>${esc(r.text)}</p>
-        <span class="dish-name">🍽 ${esc(r.dish)}</span>
       </article>`).join("");
+    $$("#reviewGrid .review-text").forEach((p) => p.addEventListener("click", () => p.classList.toggle("open")));
   }
   function bindReviews() {
     $("#reviewDish").innerHTML = [...MENU.map((m) => m.name), ...COMBOS.map((c) => c.name)].map((n) => `<option>${esc(n)}</option>`).join("");
@@ -619,7 +657,7 @@
       closeModal($("#reviewModal"));
       renderReviews();
       toast(`<i class="fa-solid fa-heart"></i> Cảm ơn bạn đã đánh giá!`);
-      $("#danh-gia").scrollIntoView({ behavior: "auto" });
+      goTo("#danh-gia");
     });
   }
 
@@ -627,28 +665,22 @@
      7. MENU, CUỘN TRANG, HIỆU ỨNG
      ========================================================= */
   function closeNav() { $("#sidebar").classList.remove("open"); $("#navBackdrop").classList.remove("open"); }
-  /* Trang chủ + Câu chuyện cuộn liền nhau; các mục khác là "trang" riêng, bấm là hiện ngay */
-  const PAGE_IDS = [...new Set($$("[data-page]").map((el) => el.dataset.page))];
-  function showPage(page) {
-    $$("[data-page]").forEach((el) => (el.hidden = el.dataset.page !== page));
-    $$("#nav a").forEach((a) => {
-      const id = a.getAttribute("href").slice(1);
-      a.classList.toggle("active", page === "home" ? id === "home" : id === page);
-    });
+  /* Một trang duy nhất. Bấm menu: nhảy thẳng tới mục (không cuộn dài) và mục đó hiện lên nhẹ nhàng */
+  const SECTION_IDS = $$("#nav a").map((a) => a.getAttribute("href").slice(1));
+  function setActive(id) {
+    $$("#nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
   }
-  function goTo(hash, push = true) {
+  function goTo(hash) {
     const id = (hash || "#home").slice(1) || "home";
-    if (id === "lien-he") { $("#lien-he").scrollIntoView({ behavior: "auto" }); return; }
-    const el = document.getElementById(id);
-    const page = el && el.dataset.page ? el.dataset.page : PAGE_IDS.includes(id) ? id : "home";
-    showPage(page);
-    if (id === "cau-chuyen") {
-      $("#cau-chuyen").scrollIntoView({ behavior: "auto" });
-      $$("#nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#cau-chuyen"));
-    } else window.scrollTo(0, 0);
-    if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    const el = document.getElementById(id); if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth <= 900 ? 64 : 0);
+    document.documentElement.classList.add("jumping");
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    el.classList.remove("jump-in"); void el.offsetWidth; el.classList.add("jump-in");
+    setActive(SECTION_IDS.includes(id) ? id : el.closest("section, footer")?.id || id);
+    history.replaceState(null, "", "#" + id);
+    setTimeout(() => document.documentElement.classList.remove("jumping"), 60);
   }
-
   function bindNav() {
     $("#menuToggle").addEventListener("click", () => { $("#sidebar").classList.add("open"); $("#navBackdrop").classList.add("open"); });
     $("#navBackdrop").addEventListener("click", closeNav);
@@ -659,9 +691,18 @@
       if (a.hasAttribute("data-close-cart")) closeCart();
       goTo(a.getAttribute("href"));
     });
-    window.addEventListener("popstate", () => goTo(location.hash, false));
-    $("#toTop").addEventListener("click", () => window.scrollTo(0, 0));
-    goTo(location.hash, false);
+    $("#toTop").addEventListener("click", () => goTo("#home"));
+    // Làm đậm mục đang xem khi cuộn
+    const spy = () => {
+      if (document.documentElement.classList.contains("jumping")) return;
+      const y = window.innerHeight * 0.35;
+      let cur = SECTION_IDS[0];
+      SECTION_IDS.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) cur = id; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = "lien-he";
+      setActive(cur);
+    };
+    window.addEventListener("scroll", spy, { passive: true });
+    if (location.hash.length > 1) requestAnimationFrame(() => goTo(location.hash)); else spy();
   }
 
   function bindReveal() {
@@ -726,6 +767,24 @@
     });
   }
 
+  function renderTips() {
+    $("#tipsGrid").innerHTML = TIPS.map((t, i) => `
+      <article class="tip reveal" data-tip="${i}" tabindex="0">
+        <div class="tip-imgwrap"><img class="tip-img" src="${esc(t.img)}" alt="${esc(t.title)}" loading="lazy" /><span class="tip-no">${i + 1}</span></div>
+        <div class="tip-body"><h3>${esc(t.title)}</h3><p>${esc(t.short)}</p><span class="tip-more">Đọc chi tiết <i class="fa-solid fa-arrow-right"></i></span></div>
+      </article>`).join("");
+    const open = (el) => { const t = TIPS[+el.dataset.tip]; showInfo(`<img class="info-cover" src="${esc(t.img)}" alt="" /><h3>${esc(t.title)}</h3><p class="info-text">${esc(t.text)}</p>`); };
+    $("#tipsGrid").addEventListener("click", (e) => { const el = e.target.closest("[data-tip]"); if (el) open(el); });
+    $("#tipsGrid").addEventListener("keydown", (e) => { const el = e.target.closest("[data-tip]"); if (el && e.key === "Enter") open(el); });
+  }
+  function bindShipTabs() {
+    $("#shipTabs").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      $$("#shipTabs button").forEach((x) => x.classList.toggle("on", x === b));
+      $$("#giao-hang .info-panel").forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.panel; if (!p.hidden) { p.classList.remove("jump-in"); void p.offsetWidth; p.classList.add("jump-in"); } });
+    });
+  }
+
   function bindExtras() {
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-open-policy]")) { e.preventDefault(); openModal("policyModal"); }
@@ -744,12 +803,18 @@
   renderPartners();
   renderReviews();
   renderDelivery();
+  renderTips();
   bindFilters();
   bindDishModal();
   bindCart();
   renderCart();
   bindExtras();
+  bindInfo();
+  bindShipTabs();
   bindReviews();
   bindNav();
   bindReveal();
+
+  // Cho hòm Gacha (js/gacha.js) dùng chung giỏ hàng & cửa sổ
+  window.UHB = { addToCart, defaultOptions, openModal, closeModal, flyFrom, dishById, dishImage, money, esc, toast, openDish };
 })();
