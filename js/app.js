@@ -670,6 +670,7 @@
   function setActive(id) {
     $$("#nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
   }
+  let navLock = false;
   function goTo(hash) {
     const id = (hash || "#home").slice(1) || "home";
     const el = document.getElementById(id); if (!el) return;
@@ -678,6 +679,7 @@
     window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
     el.classList.remove("jump-in"); void el.offsetWidth; el.classList.add("jump-in");
     setActive(SECTION_IDS.includes(id) ? id : el.closest("section, footer")?.id || id);
+    navLock = true; // giữ mục vừa bấm được in đậm cho tới khi người dùng tự cuộn
     history.replaceState(null, "", "#" + id);
     setTimeout(() => document.documentElement.classList.remove("jumping"), 60);
   }
@@ -693,12 +695,13 @@
     });
     $("#toTop").addEventListener("click", () => goTo("#home"));
     // Làm đậm mục đang xem khi cuộn
+    ["wheel", "touchmove", "keydown"].forEach((ev) => window.addEventListener(ev, () => { navLock = false; }, { passive: true }));
     const spy = () => {
-      if (document.documentElement.classList.contains("jumping")) return;
+      if (navLock || document.documentElement.classList.contains("jumping")) return;
       const y = window.innerHeight * 0.35;
       let cur = SECTION_IDS[0];
       SECTION_IDS.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) cur = id; });
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = "lien-he";
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = SECTION_IDS[SECTION_IDS.length - 1];
       setActive(cur);
     };
     window.addEventListener("scroll", spy, { passive: true });
@@ -814,6 +817,13 @@
   bindReviews();
   bindNav();
   bindReveal();
+
+  // Banner: đổi món đang quay mỗi 6 giây
+  const dishes = $$(".spin-dish");
+  if (dishes.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let k = 0;
+    setInterval(() => { dishes[k].classList.remove("on"); k = (k + 1) % dishes.length; dishes[k].classList.add("on"); }, 6000);
+  }
 
   // Cho hòm Gacha (js/gacha.js) dùng chung giỏ hàng & cửa sổ
   window.UHB = { addToCart, defaultOptions, openModal, closeModal, flyFrom, dishById, dishImage, money, esc, toast, openDish };
