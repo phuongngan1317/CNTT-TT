@@ -1194,3 +1194,75 @@ html.jumping { scroll-behavior: auto !important; }
   .home { padding-top: 12px; }
   .strip-dish { width: 150px; height: 150px; }
 }
+
+/* =========================================================
+   TRANG BÌA FULL MÀN HÌNH (tham khảo ULIS Food Map) + tông xanh cốm
+   ========================================================= */
+:root { --com: #8fbf3a; --com-deep: #5d8f1f; --com-soft: #eef6d6; }
+.hero-strip { display: none; }
+.home.cover {
+  position: relative; overflow: hidden;
+  min-height: calc(100vh - 64px); padding: 48px 4vw 48px 6vw;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 40px;
+  background: linear-gradient(125deg, #f8fbec, #eef6d6, #fdf3e4, #e9f5dd, #f8fbec);
+  background-size: 300% 300%; animation: stripColor 20s ease-in-out infinite;
+}
+.home.cover::before { content: ""; position: absolute; right: -12vw; top: -18vh; width: 60vw; height: 60vw; border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 191, 58, .22), transparent 65%); pointer-events: none; }
+.cover-text { position: relative; z-index: 1; }
+.cover-pill { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #d7e9b0; color: var(--ink);
+  padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .95rem; box-shadow: 0 4px 14px rgba(93, 143, 31, .08); }
+.cover-pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--com); }
+.cover h1 { font-family: var(--font); font-weight: 900; text-transform: uppercase; letter-spacing: -.01em;
+  font-size: clamp(2.2rem, 4.4vw, 4.1rem); line-height: 1.08; color: #1f3318; margin: 24px 0 18px; }
+.cover h1 span { background: linear-gradient(90deg, var(--com-deep), var(--com) 55%, #b5d334); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cover-sub { font-weight: 800; font-size: 1.2rem; color: #1f3318; margin: 0 0 14px; }
+.cover-lead { font-size: 1.08rem; color: var(--muted); max-width: 560px; line-height: 1.7; margin: 0 0 30px; }
+.cover-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.cv-btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 34px; border-radius: 999px; font: 800 1.08rem var(--font); cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+.cv-primary { background: var(--com-deep); color: #fff; border: 0; box-shadow: 0 12px 26px rgba(93, 143, 31, .35); }
+.cv-primary:hover { transform: translateY(-2px); background: #4f7d18; }
+.cv-outline { background: #fff; color: var(--com-deep); border: 2px solid var(--com); }
+.cv-outline:hover { background: var(--com-soft); }
+
+.cover-visual { position: relative; height: min(560px, 72vh); border-radius: 28px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.cv-track { display: flex; width: max-content; height: 100%; animation: cvSlide 38s linear infinite; }
+.cover-visual:hover .cv-track { animation-play-state: paused; }
+.cv-row { display: flex; gap: 22px; padding-right: 22px; height: 100%; align-items: center; }
+.cv-card { margin: 0; position: relative; width: 250px; height: 88%; border-radius: 22px; overflow: hidden; box-shadow: 0 16px 30px rgba(31, 51, 24, .18); }
+.cv-card:nth-child(even) { height: 74%; }
+.cv-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.cv-card:hover img { transform: scale(1.06); }
+.cv-card figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(255, 255, 255, .92); border-radius: 14px; padding: 10px 14px; display: grid; }
+.cv-card figcaption b { font-size: .9rem; color: #1f3318; }
+.cv-card figcaption span { font-size: .85rem; color: var(--com-deep); font-weight: 800; }
+@keyframes cvSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.cv-spin { position: absolute; left: 4%; bottom: 3%; width: 170px; height: 170px; z-index: 2; border-radius: 50%; background: #fff; padding: 8px; box-shadow: 0 14px 30px rgba(31, 51, 24, .25); }
+.cv-spin .spin-dish { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+
+/* Khung Gacha trong Thực đơn: xanh cốm, nút rõ hơn */
+.gacha-teaser { background: linear-gradient(110deg, #f3f9e1, #e4f1c4); border: 2px dashed var(--com); }
+.gacha-teaser:hover { border-style: solid; box-shadow: 0 10px 24px rgba(93, 143, 31, .15); }
+.gt-text b { font-family: var(--font); font-weight: 800; color: #2f5a17; font-size: 1.15rem; }
+.gt-text small { color: #55663f; font-size: .92rem; }
+.gt-go { background: var(--com-deep); color: #fff; font-size: 1rem; padding: 13px 24px; border-radius: 999px; box-shadow: 0 8px 18px rgba(93, 143, 31, .3); display: inline-flex; gap: 10px; align-items: center; }
+.gacha-teaser:hover .gt-go { background: #4f7d18; }
+.btn-gacha { background: var(--com); color: #fff; border: 0; box-shadow: 0 8px 18px rgba(93, 143, 31, .3); }
+.btn-gacha:hover { background: var(--com-deep); color: #fff; }
+.gacha-nav { border-color: var(--com); background: var(--com-soft); color: #2f5a17; font-family: var(--font); }
+.gacha-nav:hover { background: #e2f0bd; }
+
+@media (max-width: 900px) {
+  .home.cover { grid-template-columns: 1fr; min-height: auto; padding: 28px 18px 30px; gap: 26px; }
+  .cover h1 { font-size: 2rem; margin-top: 18px; }
+  .cover-visual { height: 340px; border-radius: 18px; }
+  .cv-card { width: 180px; }
+  .cv-spin { width: 120px; height: 120px; }
+  .cv-btn { padding: 14px 24px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cv-track, .home.cover { animation: none; } }
+.cover h1 { font-size: clamp(2rem, 3.7vw, 3.6rem); }
+.home.cover { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+@media (max-width: 900px) { .cover h1 { font-size: 2.1rem; } }
+.cover h1 { font-size: clamp(1.9rem, 3.15vw, 3.1rem); } .cover h1 span { white-space: nowrap; } @media (max-width: 900px) { .cover h1 span { white-space: normal; } }

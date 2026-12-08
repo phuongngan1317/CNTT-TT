@@ -48,21 +48,21 @@
 
 <main class="main">
 
-  <!-- ================= TRANG CHỦ: BANNER NGANG ================= -->
-  <section class="home" id="home">
-    <div class="hero-strip">
-      <div class="strip-text">
-        <img class="strip-art" src="images/trang-chu/banner-chu.png" alt="Healthy Bites: Eat well, Study better, Live healthier" />
-        <p class="strip-vi">Ăn lành mạnh. Sống năng động. Phù hợp kinh tế.</p>
-        <div class="strip-actions">
-          <a href="#thuc-don" class="btn btn-light"><i class="fa-solid fa-utensils"></i> Đặt món ngay</a>
-          <button class="btn btn-gacha" data-open-gacha>🎁 Hôm nay ăn gì?</button>
-        </div>
+  <!-- ================= TRANG BÌA (full màn hình) ================= -->
+  <section class="home cover" id="home">
+    <div class="cover-text reveal">
+      <span class="cover-pill"><i></i> Hộp ăn healthy dành riêng cho sinh viên ULIS</span>
+      <h1>Ăn ngon, học tốt<br /><span>cùng Healthy Bites</span></h1>
+      <p class="cover-sub">Ăn lành mạnh. Sống năng động. Phù hợp kinh tế.</p>
+      <p class="cover-lead">Đặt hộp ăn healthy giá từ 19.000đ, ghi rõ calo từng món, nhận tại cổng trường, sảnh tòa học hoặc KTX đúng giờ ca học.</p>
+      <div class="cover-actions">
+        <a href="#thuc-don" class="cv-btn cv-primary">Đặt món ngay <i class="fa-solid fa-arrow-right"></i></a>
+        <button class="cv-btn cv-outline" data-open-gacha>Hôm nay ăn gì?</button>
       </div>
-      <div class="strip-dish" aria-hidden="true">
-        <img class="spin-dish on" src="images/trang-chu/xoay-1.webp" alt="" />
-        <img class="spin-dish" src="images/trang-chu/xoay-2.webp" alt="" />
-      </div>
+    </div>
+    <div class="cover-visual" aria-hidden="true">
+      <div class="cv-track"><div class="cv-row"><figure class="cv-card"><img src="images/mon/mon-05.jpg" alt="Cơm gạo lứt ức gà" /><figcaption><b>Cơm gạo lứt ức gà</b><span>39.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-13.jpg" alt="Sữa chua Hy Lạp trái cây" /><figcaption><b>Sữa chua Hy Lạp trái cây</b><span>29.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-06.jpg" alt="Cơm gạo lứt cá hồi" /><figcaption><b>Cơm gạo lứt cá hồi</b><span>59.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-02.jpg" alt="Bánh mì ức gà" /><figcaption><b>Bánh mì ức gà</b><span>35.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-10.jpg" alt="Cơm gạo lứt tôm" /><figcaption><b>Cơm gạo lứt tôm</b><span>45.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-12.jpg" alt="Hộp trái cây tươi" /><figcaption><b>Hộp trái cây tươi</b><span>19.000đ</span></figcaption></figure></div><div class="cv-row"><figure class="cv-card"><img src="images/mon/mon-05.jpg" alt="Cơm gạo lứt ức gà" /><figcaption><b>Cơm gạo lứt ức gà</b><span>39.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-13.jpg" alt="Sữa chua Hy Lạp trái cây" /><figcaption><b>Sữa chua Hy Lạp trái cây</b><span>29.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-06.jpg" alt="Cơm gạo lứt cá hồi" /><figcaption><b>Cơm gạo lứt cá hồi</b><span>59.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-02.jpg" alt="Bánh mì ức gà" /><figcaption><b>Bánh mì ức gà</b><span>35.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-10.jpg" alt="Cơm gạo lứt tôm" /><figcaption><b>Cơm gạo lứt tôm</b><span>45.000đ</span></figcaption></figure><figure class="cv-card"><img src="images/mon/mon-12.jpg" alt="Hộp trái cây tươi" /><figcaption><b>Hộp trái cây tươi</b><span>19.000đ</span></figcaption></figure></div></div>
+      <div class="cv-spin"><img class="spin-dish on" src="images/trang-chu/xoay-1.webp" alt="" /><img class="spin-dish" src="images/trang-chu/xoay-2.webp" alt="" /></div>
     </div>
   </section>
 
@@ -155,7 +155,7 @@
     <button class="gacha-teaser reveal" data-open-gacha>
       <span class="gt-box">🎁</span>
       <span class="gt-text"><b>Không biết hôm nay ăn gì?</b><small>Chọn ngân sách rồi mở hòm Gacha để bốc một món bất ngờ!</small></span>
-      <span class="gt-go">Mở hòm <i class="fa-solid fa-wand-magic-sparkles"></i></span>
+      <span class="gt-go">Mở hòm <i class="fa-solid fa-arrow-right"></i></span>
     </button>
 
     <div class="filters reveal">
@@ -415,7 +415,7 @@
     </div>
 
     <div class="gacha-actions">
-      <button class="btn btn-gacha btn-lg" id="openChest"><i class="fa-solid fa-wand-magic-sparkles"></i> Mở hòm!</button>
+      <button class="btn btn-gacha btn-lg" id="openChest">🎁 Mở hòm!</button>
     </div>
   </div>
 </div>

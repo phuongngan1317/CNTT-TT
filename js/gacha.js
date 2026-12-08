@@ -58,7 +58,7 @@
     chest.classList.remove("shake", "open");
     result.hidden = true; result.innerHTML = "";
     chest.parentElement.classList.remove("has-result");
-    $("#openChest").innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Mở hòm!';
+    $("#openChest").innerHTML = '🎁 Mở hòm!';
     opening = false;
   }
   function openChest() {
