@@ -18,6 +18,7 @@ const PARTNERS = [
     short: "Bếp E.dep",
     tagline: "Chuyên Bữa Sáng & Món Sợi Eat-Clean",
     logo: "images/doi-tac/doi-tac-1.jpg",
+    photo: "images/doi-tac/bep-1.jpg", // ảnh bếp, hiện khi xem chi tiết
     color: "#2f6b1f",
     info: "Khu vực: Xuân Đỉnh, Hà Nội (giao nhanh 15-20 phút tới khu vực Cầu Giấy)",
     infoIcon: "fa-location-dot",
@@ -34,6 +35,7 @@ const PARTNERS = [
     short: "Bếp nhà Min",
     tagline: "Chuyên Cơm Healthy Cân Bằng Dinh Dưỡng",
     logo: "images/doi-tac/doi-tac-2.jpg",
+    photo: "images/doi-tac/bep-2.jpg", // ảnh bếp, hiện khi xem chi tiết
     color: "#76a828",
     info: "Tiêu chuẩn: Bếp trung tâm chuyên dụng, vận hành khép kín một chiều",
     infoIcon: "fa-shield-halved",
@@ -50,6 +52,7 @@ const PARTNERS = [
     short: "Bếp nhà Gừng",
     tagline: "Chuyên Nước Ép & Bữa Phụ Lành Mạnh",
     logo: "images/doi-tac/doi-tac-3.jpg",
+    photo: "images/doi-tac/bep-3.jpg", // ảnh bếp, hiện khi xem chi tiết
     color: "#b9b25a",
     info: "Tiêu chuẩn: Xưởng sơ chế lạnh & pha chế đồ uống tươi nguyên chất",
     infoIcon: "fa-snowflake",

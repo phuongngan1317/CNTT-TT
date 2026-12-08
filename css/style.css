@@ -1266,3 +1266,16 @@ html.jumping { scroll-behavior: auto !important; }
 .home.cover { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 @media (max-width: 900px) { .cover h1 { font-size: 2.1rem; } }
 .cover h1 { font-size: clamp(1.9rem, 3.15vw, 3.1rem); } .cover h1 span { white-space: nowrap; } @media (max-width: 900px) { .cover h1 span { white-space: normal; } }
+
+/* Combo: 3 thẻ đều nhau, ảnh cùng chiều cao, nút luôn ở đáy */
+.combo { display: flex; flex-direction: column; }
+.combo-media { aspect-ratio: 16 / 11; overflow: hidden; flex: none; }
+.combo-media .mosaic { height: 100%; grid-auto-rows: minmax(0, 1fr); }
+.combo-media .mosaic > * { min-height: 0; min-width: 0; overflow: hidden; }
+.combo-btns { margin-top: auto; padding-top: 12px; }
+.combo .combo-price { margin-bottom: 4px; }
+.combo-grid { align-items: stretch; }
+/* Ảnh bếp trong chi tiết đối tác */
+.info-cover.kitchen { aspect-ratio: 16 / 10; object-position: center 40%; }
+.combo-btns .btn { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+.info-cover.kitchen { aspect-ratio: 4 / 3; object-position: center 15%; }

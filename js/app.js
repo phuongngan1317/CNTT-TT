@@ -122,7 +122,6 @@
           <span class="kcal-pill"><i class="fa-solid fa-fire-flame-curved"></i> ${d.kcal} kcal</span>
         </div>
         <div class="dish-info">
-          <div class="dish-meta"><span>${MEAL_NAME[d.meal]}</span><span class="tier ${tier.cls}">${tier.name}</span></div>
           <h3 data-detail="${d.id}">${esc(d.name)}</h3>
           <div class="dish-foot">
             <span class="price">${money(d.price)}</span>
@@ -527,7 +526,7 @@
     $("#comboGrid").innerHTML = COMBOS.map((c) => {
       const kcal = comboDishes(c).reduce((s, d) => s + d.kcal, 0);
       return `<article class="combo reveal">
-        <div class="combo-media" data-combo-info="${c.id}">${comboThumb(c)}${c.labels[0] ? `<span class="ribbon">${esc(c.labels[0])}</span>` : ""}</div>
+        <div class="combo-media" data-combo-info="${c.id}">${comboThumb(c)}</div>
         <span class="combo-sub">${esc(c.sub)}</span>
         <h3 data-combo-info="${c.id}">${esc(c.name)}</h3>
         <p class="combo-short">${c.items.length} hộp · ${kcal} kcal</p>
@@ -593,6 +592,7 @@
     const p = partnerById(id);
     const dishes = MENU.filter((m) => m.partner === p.id);
     showInfo(`
+      ${p.photo ? `<img class="info-cover kitchen" src="${esc(p.photo)}" alt="Bếp ${esc(p.name)}" />` : ""}
       <div class="partner-head"><img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}" /><div><h3>${esc(p.name)}</h3><span class="partner-tagline">${esc(p.tagline)}</span></div></div>
       <p class="info-line"><i class="fa-solid ${esc(p.infoIcon)}"></i> ${esc(p.info)}</p>
       <p>${esc(p.intro)}</p>
