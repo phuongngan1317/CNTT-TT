@@ -179,6 +179,12 @@
   function openModal(id) { const m = $("#" + id); m.classList.add("open"); m.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
   function closeModal(m) { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); if (!$(".modal.open") && !$("#cart.open")) document.body.style.overflow = ""; }
 
+  /* Tùy chỉnh khẩu vị chỉ hiện ở món cần: món phụ (trái cây, sữa chua, nước ép, yến mạch) không có */
+  function tasteFor(d) {
+    if (d.meal === "phu") return [];
+    const hasSauce = d.ingredients.some((x) => /sốt|nước trộn|nước mắm/i.test(x));
+    return TASTE_OPTIONS.filter((t) => t !== "Để sốt riêng" || hasSauce);
+  }
   function openDish(id) {
     const d = dishById(id); if (!d) return;
     current = d; curQty = 1;
@@ -197,7 +203,9 @@
       <div><b>${num(d.carb)}g</b><small>Tinh bột</small><div class="bar"><i style="width:${pct(d.carb, 70)}%"></i></div></div>
       <div><b>${num(d.fat)}g</b><small>Chất béo</small><div class="bar"><i style="width:${pct(d.fat, 30)}%"></i></div></div>
       <div><b>${num(d.fiber)}g</b><small>Chất xơ</small><div class="bar"><i style="width:${pct(d.fiber, 12)}%"></i></div></div>`;
-    $("#dishTaste").innerHTML = TASTE_OPTIONS.map((t) => `<button type="button">${esc(t)}</button>`).join("");
+    const tastes = tasteFor(d);
+    $("#dishTaste").innerHTML = tastes.map((t) => `<button type="button">${esc(t)}</button>`).join("");
+    $("#dishTaste").hidden = $("#dishTasteHead").hidden = !tastes.length;
     $$("#dishModal .seg").forEach((seg) => $$("button", seg).forEach((b, i) => b.classList.toggle("on", i === 0)));
     $("#dishModal .options").hidden = d.meal === "phu";
     updateDishTotal();
@@ -441,7 +449,6 @@
       $$("#slotList button").forEach((x) => x.classList.toggle("on", x === b));
       $("#slotList").classList.remove("invalid");
     });
-    $("#orderTaste").innerHTML = TASTE_OPTIONS.map((t) => `<label><input type="checkbox" name="taste" value="${esc(t)}" /><span>${esc(t)}</span></label>`).join("");
     $("#cutleryList").innerHTML = CUTLERY_OPTIONS.map((c, i) => `<label><input type="radio" name="cutlery" value="${esc(c)}" ${i === 0 ? "checked" : ""} /><span>${i === 0 ? '<i class="fa-solid fa-utensils"></i>' : '<i class="fa-solid fa-leaf"></i>'} ${esc(c)}</span></label>`).join("");
     $("#payList").innerHTML = PAYMENTS.map((p, i) => `<label><input type="radio" name="pay" value="${esc(p.value)}" ${i === 0 ? "checked" : ""} /><span><i class="fa-solid ${p.icon}"></i> ${esc(p.title)}</span></label>`).join("");
 
@@ -460,7 +467,7 @@
       const t = totals();
       if (t.sub < MIN_ORDER) return toast(`<i class="fa-solid fa-circle-info"></i> Đơn tối thiểu ${money(MIN_ORDER)}, bạn thêm một món nữa nhé!`);
       const slot = $("#slotList button.on") || $("#slotList button");
-      const taste = $$('#orderTaste input:checked').map((x) => x.value).join(", ");
+      const taste = "";
       placeOrder({ name: f.name.value.trim() || "Khách ULIS", phone: f.phone.value.trim() || "chưa nhập", day: f.day.value, point: f.point.value,
         room: f.room.value.trim(), slot: slot.dataset.slot, taste, cutlery: f.cutlery.value, pay: f.pay.value, note: f.note.value.trim() });
       f.reset(); $$("#slotList button").forEach((x) => x.classList.remove("on"));
@@ -581,7 +588,6 @@
         <span class="partner-no">Đối tác ${idx + 1}</span>
         <h3>${esc(p.name)}</h3>
         <span class="partner-tagline">${esc(p.tagline)}</span>
-        <span class="signed"><i class="fa-solid fa-file-signature"></i> Đã ký hợp đồng</span>
         <button class="btn btn-ghost btn-block">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></button>
       </article>`).join("");
     $("#partnerGrid").addEventListener("click", (e) => {

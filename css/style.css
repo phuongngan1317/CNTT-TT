@@ -1279,3 +1279,128 @@ html.jumping { scroll-behavior: auto !important; }
 .info-cover.kitchen { aspect-ratio: 16 / 10; object-position: center 40%; }
 .combo-btns .btn { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
 .info-cover.kitchen { aspect-ratio: 4 / 3; object-position: center 15%; }
+
+/* =========================================================
+   TRANG BÌA MỚI (tham khảo mẫu "Healthy Meals"): thẻ ảnh lớn nền tối,
+   ảnh món chạy ngang, chữ to gọn, dải khuyến mãi xanh cốm
+   ========================================================= */
+.home.cover {
+  display: block; min-height: 100vh; padding: 18px; animation: none;
+  background-color: #9ccc4a;
+  background-image:
+    linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+.home.cover::before { display: none; }
+.cover-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: calc(100vh - 36px); border-radius: 30px;
+  background: #13231a; color: #fdf8e8;
+  display: grid; grid-template-rows: auto 1fr auto;
+  box-shadow: 0 30px 60px rgba(19, 35, 26, .35);
+}
+/* ảnh món chạy ngang phía sau */
+.cc-media { position: absolute; inset: 0; z-index: -2; display: flex; align-items: center; }
+.cc-media .cv-track { height: 100%; animation: cvSlide 60s linear infinite; }
+.cc-media .cv-row { gap: 0; padding-right: 0; height: 100%; }
+.cc-media .cv-card { width: clamp(260px, 26vw, 420px); height: 100%; border-radius: 0; box-shadow: none; }
+.cc-media .cv-card:nth-child(even) { height: 100%; }
+.cc-media .cv-card img { transition: none; }
+.cc-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(19,35,26,.55) 0%, rgba(19,35,26,.05) 28%, rgba(19,35,26,.35) 55%, rgba(19,35,26,.92) 88%),
+    linear-gradient(90deg, rgba(19,35,26,.7) 0%, rgba(19,35,26,0) 60%); }
+
+.cc-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 26px 32px 0; }
+.cc-pill, .cc-proof { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px;
+  background: rgba(253, 248, 232, .12); border: 1px solid rgba(253, 248, 232, .35);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 9px 18px; font-size: .92rem; font-weight: 600; color: #fdf8e8; }
+.cc-pill i { width: 8px; height: 8px; border-radius: 50%; background: #c6f04d; box-shadow: 0 0 0 4px rgba(198,240,77,.25); }
+.cc-proof { padding: 6px 16px 6px 6px; }
+.cc-faces { display: flex; }
+.cc-faces img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid #13231a; margin-left: -8px; }
+.cc-faces img:first-child { margin-left: 0; }
+.cc-proof b { color: #c6f04d; }
+
+.cc-body { align-self: end; padding: 0 32px 34px; max-width: 900px; position: relative; z-index: 1; }
+.cc-script { font-family: "Dancing Script", cursive; font-weight: 700; color: #c6f04d;
+  font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1; margin: 0 0 -.12em .08em; transform: rotate(-4deg); transform-origin: left bottom; }
+.cc-title { font-family: "Anton", "Be Vietnam Pro", sans-serif; font-weight: 400; text-transform: uppercase;
+  font-size: clamp(3.6rem, 9.4vw, 9.2rem); line-height: 1.04; letter-spacing: .005em; margin: 0; color: #fdf8e8;
+  padding-top: .12em; text-shadow: 0 6px 30px rgba(0,0,0,.25); }
+.cc-lead { font-size: clamp(1rem, 1.25vw, 1.2rem); color: rgba(253, 248, 232, .86); margin: 14px 0 26px; max-width: 520px; line-height: 1.6; }
+.cc-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.cover-card .cv-primary { background: #c6f04d; color: #13231a; box-shadow: 0 12px 28px rgba(198, 240, 77, .3); }
+.cover-card .cv-primary:hover { background: #d6f878; }
+.cv-ghost { background: rgba(253, 248, 232, .08); color: #fdf8e8; border: 1.5px solid rgba(253, 248, 232, .6); }
+.cv-ghost:hover { background: rgba(253, 248, 232, .18); }
+
+/* món quay tròn + tem giá */
+.cc-dish { position: absolute; right: clamp(18px, 4vw, 70px); bottom: 92px; z-index: 1; width: clamp(200px, 24vw, 340px); aspect-ratio: 1; }
+.cc-dish .cv-spin { position: absolute; inset: 0; width: 100%; height: 100%; left: auto; bottom: auto;
+  background: rgba(253, 248, 232, .12); border: 1px solid rgba(253, 248, 232, .3); padding: 12px;
+  box-shadow: 0 30px 60px rgba(0,0,0,.45); backdrop-filter: blur(6px); }
+.cc-dish .cv-spin .spin-dish { inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); }
+.cc-sticker { position: absolute; left: -26px; top: -14px; width: 112px; height: 112px; border-radius: 50%;
+  background: #ff8a3d; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0,0,0,.3); transform: rotate(-12deg); }
+.cc-sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: dishSpin 14s linear infinite; }
+.cc-sticker text { font: 700 11.5px "Be Vietnam Pro", sans-serif; letter-spacing: 1.6px; fill: #fff; }
+.cc-sticker b { text-align: center; line-height: .9; font-size: .8rem; font-weight: 700; }
+.cc-sticker big { font-family: "Anton", sans-serif; font-size: 1.9rem; font-weight: 400; }
+
+/* dải xanh cốm dưới đáy thẻ */
+.cc-strip { background: #c6f04d; color: #13231a; overflow: hidden; padding: 12px 0; position: relative; z-index: 1; }
+.cc-strip-track { display: flex; gap: 22px; width: max-content; animation: marquee 40s linear infinite; }
+.cc-strip span { white-space: nowrap; font-weight: 700; font-size: .98rem; }
+.cc-strip i { font-style: normal; align-self: center; color: #4f7d18; }
+
+@media (max-width: 1100px) {
+  .cc-dish { width: 210px; bottom: auto; top: 90px; }
+}
+@media (max-width: 900px) {
+  .home.cover { padding: 66px 10px 10px; min-height: auto; }
+  .cover-card { min-height: calc(100svh - 76px); border-radius: 22px; }
+  .cc-top { padding: 16px 16px 0; }
+  .cc-proof { display: none; }
+  .cc-pill { font-size: .8rem; padding: 7px 14px; }
+  .cc-body { padding: 0 18px 24px; }
+  .cc-title { font-size: clamp(3.2rem, 15vw, 5rem); }
+  .cc-dish { width: 150px; top: 70px; right: 16px; }
+  .cc-sticker { width: 82px; height: 82px; left: -18px; top: -8px; }
+  .cc-sticker text { font-size: 12.5px; letter-spacing: 1px; }
+  .cc-sticker big { font-size: 1.4rem; }
+  .cc-media .cv-card { width: 62vw; }
+  .cv-btn { padding: 13px 22px; font-size: .98rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cc-media .cv-track, .cc-strip-track, .cc-sticker svg { animation: none; } }
+#dishTaste[hidden], #dishTasteHead[hidden] { display: none !important; }
+.copyright { justify-content: center; }
+/* chỉnh trang bìa: 2 hàng ảnh chạy ngược chiều, chữ tiêu đề sáng */
+.home.cover { min-height: calc(100vh - 64px); }
+.cover-card { min-height: calc(100vh - 64px - 36px); }
+.cc-media { flex-direction: column; justify-content: center; gap: 14px; padding: 14px 0; }
+.cc-media .cv-track { height: calc(50% - 7px); animation: cvSlide 70s linear infinite; }
+.cc-media .cv-track.cc-b { animation-direction: reverse; animation-duration: 80s; }
+.cc-media .cv-row { gap: 14px; padding-right: 14px; }
+.cc-media .cv-card, .cc-media .cv-card:nth-child(even) { width: auto; height: 100%; aspect-ratio: 1; border-radius: 22px; }
+.cc-shade { background:
+  linear-gradient(90deg, rgba(19,35,26,.94) 0%, rgba(19,35,26,.78) 38%, rgba(19,35,26,.25) 70%, rgba(19,35,26,.1) 100%),
+  linear-gradient(180deg, rgba(19,35,26,.5) 0%, rgba(19,35,26,0) 22%, rgba(19,35,26,0) 70%, rgba(19,35,26,.6) 100%); }
+.cover-card h1.cc-title { font-family: "Anton", "Be Vietnam Pro", sans-serif; font-weight: 400; color: #fdf8e8;
+  -webkit-text-fill-color: #fdf8e8; background: none; text-transform: uppercase;
+  font-size: clamp(3.6rem, 8.6vw, 8.6rem); line-height: 1.06; letter-spacing: .01em; margin: 0; }
+.cc-sticker { left: -34px; top: -26px; }
+@media (max-width: 900px) {
+  .home.cover { min-height: auto; }
+  .cover-card { min-height: calc(100svh - 66px - 60px - 10px); }
+  .cover-card h1.cc-title { font-size: clamp(3rem, 14vw, 4.6rem); }
+  .cc-shade { background: linear-gradient(180deg, rgba(19,35,26,.55) 0%, rgba(19,35,26,.2) 30%, rgba(19,35,26,.85) 62%, rgba(19,35,26,.97) 100%); }
+  .cc-sticker { left: -16px; top: -12px; }
+}
+.cc-script { margin-bottom: .06em; }
+@media (max-width: 900px) {
+  .home.cover { padding: 10px 10px 12px; }
+  .cover-card { min-height: calc(100svh - 64px - 60px - 22px); }
+  .cc-dish { top: 66px; right: 14px; width: 140px; }
+}
