@@ -598,7 +598,7 @@
     const p = partnerById(id);
     const dishes = MENU.filter((m) => m.partner === p.id);
     showInfo(`
-      ${p.photo ? `<img class="info-cover kitchen" src="${esc(p.photo)}" alt="Bếp ${esc(p.name)}" />` : ""}
+      ${p.photo ? `<img class="info-cover kitchen" style="object-position:${p.photoPos || "center"}" src="${esc(p.photo)}" alt="Bếp ${esc(p.name)}" />` : ""}
       <div class="partner-head"><img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}" /><div><h3>${esc(p.name)}</h3><span class="partner-tagline">${esc(p.tagline)}</span></div></div>
       <p class="info-line"><i class="fa-solid ${esc(p.infoIcon)}"></i> ${esc(p.info)}</p>
       <p>${esc(p.intro)}</p>
