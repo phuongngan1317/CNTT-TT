@@ -1,6 +1,6 @@
 /* =========================================================
    ULIS HEALTHY BITES: XỬ LÝ TƯƠNG TÁC
-   (thực đơn, bộ lọc, giỏ hàng, đặt món demo, đánh giá)
+   (thực đơn, bộ lọc, giỏ hàng, đặt món, đánh giá)
    Dữ liệu nằm ở js/data.js
    ========================================================= */
 (() => {
@@ -505,7 +505,7 @@
         seed = (seed * 9301 + 49297) % 233280;
         return `<i class="${corner || seed / 233280 > 0.55 ? "b" : ""}"></i>`;
       }).join("");
-      $("#qrDemo").innerHTML = `<div class="qr">${cells}</div><span>Mã QR ${esc(info.pay)} minh họa</span>`;
+      $("#qrDemo").innerHTML = `<div class="qr">${cells}</div><span>Quét mã ${esc(info.pay)} để thanh toán</span>`;
     } else $("#qrDemo").innerHTML = "";
     cart = []; couponCode = null; $("#couponInput").value = ""; $("#couponMsg").textContent = "";
     saveCart(); closeCart();
